@@ -113,6 +113,7 @@ Three suites (`stopOnFailure`/`stopOnError`): `phpunit.xml.dist` (committed) run
 
 ## Rules
 
+- **Main principle: simplicity and readability**. Code must be clear at first glance. Don't be clever, don't bloat, keep nothing that isn't used.
 - Keep the conversation and reasoning concise — no fluff.
 - Summaries must be short.
 - Write the simplest possible code. Avoid over-abstraction, premature optimization, and complex design patterns when the task can be solved with basic tools.

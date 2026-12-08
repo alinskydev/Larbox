@@ -13,6 +13,7 @@ class CompanySearch extends Search
         'creator.profile',
         'subscription',
         'director.profile',
+        'director.roles',
     ];
 
     public array $filters = [

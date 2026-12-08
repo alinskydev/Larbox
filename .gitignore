@@ -3,7 +3,6 @@
 /.vscode
 /_bats
 /storage/*.key
-/vue
 /vendor
 .env
 .env.backup
