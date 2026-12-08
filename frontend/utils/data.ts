@@ -1,5 +1,4 @@
-import type { Params } from '@/types';
-import type { Image } from '@/types/models';
+export type Params = Record<string, string | string[]>;
 
 type Data = Record<string, unknown> | null | undefined;
 
@@ -34,12 +33,6 @@ export function toApiQuery(params: Params): string {
     }
 
     return toQuery(apiParams);
-}
-
-export function imageUrl(image: Image): string {
-    if (typeof image === 'string') return image;
-
-    return (image.scaleDown_100 ?? image.original).webp;
 }
 
 export function fileName(url: string): string {

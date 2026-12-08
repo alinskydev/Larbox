@@ -1,4 +1,4 @@
-import type { ValueProps } from '@/types';
+import type { ValueProps } from '@/types/props';
 
 export default function LongTextValue({ value }: ValueProps<string>) {
     if (!value) return null;

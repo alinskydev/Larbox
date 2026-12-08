@@ -2,11 +2,10 @@
 
 import { createContext, type ReactNode, use } from 'react';
 import { defaultLocale } from '@/config/app';
-import type { Translate } from '@/types';
 
 interface Locale {
     locale: string;
-    __: Translate;
+    __: (text: string) => string;
 }
 
 interface Props {

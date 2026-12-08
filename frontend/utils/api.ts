@@ -1,8 +1,8 @@
 import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { apiUrl } from '@/config/app';
-import type { ApiResponse, Params } from '@/types';
-import { toApiQuery } from '@/utils/data';
+import type { ApiResponse } from '@/types/response';
+import { type Params, toApiQuery } from '@/utils/data';
 import { getLocale } from '@/utils/locale';
 import { parseResponse } from '@/utils/response';
 

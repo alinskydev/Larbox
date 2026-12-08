@@ -1,16 +1,3 @@
-export type Params = Record<string, string | string[]>;
-
-export type Translate = (text: string) => string;
-
-export interface PageProps {
-    params: Promise<{ id: string }>;
-    searchParams: Promise<Params>;
-}
-
-export interface ValueProps<T> {
-    value?: T | null;
-}
-
 export interface ApiError {
     message: string;
     errors?: Record<string, [string, ...string[]]>;

@@ -1,6 +1,6 @@
 import Button from '@/components/layout/Button';
-import type { Paginated, Params } from '@/types';
-import { toQuery } from '@/utils/data';
+import type { Paginated } from '@/types/response';
+import { type Params, toQuery } from '@/utils/data';
 import { getTranslator } from '@/utils/locale';
 
 interface Props {

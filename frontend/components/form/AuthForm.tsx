@@ -6,7 +6,7 @@ import Form from '@/components/form/Form';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import PageTitle from '@/components/layout/PageTitle';
 import { apiUrl } from '@/config/app';
-import type { ApiResponse } from '@/types';
+import type { ApiResponse } from '@/types/response';
 import { saveToken } from '@/utils/actions';
 import { parseResponse } from '@/utils/response';
 

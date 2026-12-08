@@ -1,4 +1,4 @@
-import type { ValueProps } from '@/types';
+import type { ValueProps } from '@/types/props';
 import { getLocale } from '@/utils/locale';
 
 interface Props extends ValueProps<string | number> {

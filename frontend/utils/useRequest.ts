@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useToast } from '@/components/layout/ToastProvider';
-import type { ApiError, ApiResponse } from '@/types';
+import type { ApiError, ApiResponse } from '@/types/response';
 
 export function useRequest() {
     const toast = useToast();

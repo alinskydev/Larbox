@@ -11,7 +11,7 @@ import TextInput from '@/components/inputs/TextInput';
 import Button from '@/components/layout/Button';
 import ResourceAction from '@/components/resource/ResourceAction';
 import ResourceForm from '@/components/resource/ResourceForm';
-import type { PageProps } from '@/types';
+import type { PageProps } from '@/types/props';
 import { getTranslator } from '@/utils/locale';
 import { getPermissions, getUser } from '@/utils/user';
 

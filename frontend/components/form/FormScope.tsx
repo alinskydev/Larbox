@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, type ReactNode, use } from 'react';
-import type { ApiError } from '@/types';
+import type { ApiError } from '@/types/response';
 import { dataGet } from '@/utils/data';
 
 interface Scope {

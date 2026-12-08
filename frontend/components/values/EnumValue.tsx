@@ -1,5 +1,5 @@
 import BadgeValue, { type BadgeColor } from '@/components/values/BadgeValue';
-import type { ValueProps } from '@/types';
+import type { ValueProps } from '@/types/props';
 import { dataGet } from '@/utils/data';
 import { getSystem } from '@/utils/system';
 

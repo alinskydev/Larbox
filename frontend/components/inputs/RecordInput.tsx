@@ -5,10 +5,8 @@ import { useInput } from '@/components/form/FormScope';
 import Chip from '@/components/inputs/Chip';
 import InputWrapper, { type InputProps } from '@/components/inputs/InputWrapper';
 import { useLocale } from '@/components/layout/LocaleProvider';
-import type { Params } from '@/types';
-import type { RecordOption } from '@/types/models';
-import { searchRecords } from '@/utils/actions';
-import { toArray } from '@/utils/data';
+import { type RecordOption, searchRecords } from '@/utils/actions';
+import { type Params, toArray } from '@/utils/data';
 
 interface Props extends InputProps {
     url: string;

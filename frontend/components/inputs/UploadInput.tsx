@@ -7,7 +7,7 @@ import Button from '@/components/layout/Button';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import FileValue from '@/components/values/FileValue';
 import ImageValue from '@/components/values/ImageValue';
-import type { Image } from '@/types/models';
+import type { Image } from '@/types/image';
 import { toArray } from '@/utils/data';
 
 export interface UploadInputProps extends InputProps {
@@ -21,7 +21,7 @@ interface Props extends UploadInputProps {
 
 export default function UploadInput({ name, label, accept, isImage = false, isMultiple = false }: Props) {
     const { __ } = useLocale();
-    const input = useInput<Image | Image[]>(name);
+    const input = useInput<Image | string | (Image | string)[]>(name);
 
     const inputName = isMultiple ? `${input.name}[]` : input.name;
     const files = toArray(input.value);
@@ -45,7 +45,7 @@ export default function UploadInput({ name, label, accept, isImage = false, isMu
 
             {oldKeys.map((key) => (
                 <div key={key} className="flex w-full items-center gap-3">
-                    {isImage ? <ImageValue value={files[key]} /> : <FileValue value={files[key] as string} />}
+                    {isImage ? <ImageValue value={files[key] as Image} /> : <FileValue value={files[key] as string} />}
                     <Button type="button" onClick={() => remove(key)}>
                         {__('Убрать')}
                     </Button>

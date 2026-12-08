@@ -1,5 +1,5 @@
 import BadgeValue from '@/components/values/BadgeValue';
-import type { ValueProps } from '@/types';
+import type { ValueProps } from '@/types/props';
 
 export default function ListValue({ value }: ValueProps<(string | number)[]>) {
     if (!value?.length) return null;

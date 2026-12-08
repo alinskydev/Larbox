@@ -2,7 +2,6 @@ import { cookies } from 'next/headers';
 import { defaultLocale, languages } from '@/config/app';
 import en from '@/lang/en.json';
 import uz from '@/lang/uz.json';
-import type { Translate } from '@/types';
 import { getSystem } from '@/utils/system';
 
 const translations: Record<string, Record<string, string>> = { en, uz };
@@ -21,7 +20,7 @@ export async function getTranslations(): Promise<Record<string, string>> {
     return { ...translations[locale], ...system?.translations.fields };
 }
 
-export async function getTranslator(): Promise<Translate> {
+export async function getTranslator(): Promise<(text: string) => string> {
     const translations = await getTranslations();
 
     return (text) => translations[text] ?? text;

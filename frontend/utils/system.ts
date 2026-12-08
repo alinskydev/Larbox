@@ -1,5 +1,11 @@
 import { cache } from 'react';
-import type { System } from '@/types/models';
 import { get } from '@/utils/api';
+
+interface System {
+    enums: Record<string, Record<string, Record<string, string>>>;
+    translations: {
+        fields: Record<string, string>;
+    };
+}
 
 export const getSystem = cache(() => get<System>('common/system'));

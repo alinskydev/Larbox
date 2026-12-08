@@ -7,7 +7,7 @@ import HiddenInput from '@/components/inputs/HiddenInput';
 import Button from '@/components/layout/Button';
 import { useLocale } from '@/components/layout/LocaleProvider';
 import { useToast } from '@/components/layout/ToastProvider';
-import type { ApiResponse } from '@/types';
+import type { ApiResponse } from '@/types/response';
 import { useRequest } from '@/utils/useRequest';
 
 interface Props {

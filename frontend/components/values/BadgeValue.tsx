@@ -1,4 +1,4 @@
-import type { ValueProps } from '@/types';
+import type { ValueProps } from '@/types/props';
 
 const colors = {
     gray: 'bg-gray-100 text-gray-700',

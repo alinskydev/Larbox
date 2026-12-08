@@ -1,27 +1,10 @@
-interface ImageSize {
-    raw: string;
-    webp: string;
-}
-
-export type Image = string | { original: ImageSize; scaleDown_100?: ImageSize };
+import type { Image } from '@/types/image';
 
 export interface Model {
     id: number;
     created_at: string;
     updated_at: string;
     is_deleted?: boolean;
-}
-
-export interface RecordOption {
-    id: number;
-    name: string;
-}
-
-export interface System {
-    enums: Record<string, Record<string, Record<string, string>>>;
-    translations: {
-        fields: Record<string, string>;
-    };
 }
 
 export interface User extends Model {

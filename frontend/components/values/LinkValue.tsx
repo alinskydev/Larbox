@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { ValueProps } from '@/types';
+import type { ValueProps } from '@/types/props';
 
 interface Props extends ValueProps<string | number> {
     href: string;

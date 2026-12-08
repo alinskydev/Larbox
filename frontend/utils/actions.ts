@@ -3,10 +3,14 @@
 import { revalidatePath } from 'next/cache';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import type { ApiResponse, Paginated, Params } from '@/types';
-import type { RecordOption } from '@/types/models';
+import type { ApiResponse, Paginated } from '@/types/response';
 import { request } from '@/utils/api';
-import { toApiQuery } from '@/utils/data';
+import { type Params, toApiQuery } from '@/utils/data';
+
+export interface RecordOption {
+    id: number;
+    name: string;
+}
 
 export async function sendRequest(method: string, url: string, data = new FormData()): Promise<ApiResponse> {
     const body = new FormData();

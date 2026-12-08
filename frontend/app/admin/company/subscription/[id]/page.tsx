@@ -3,7 +3,7 @@ import NumberInput from '@/components/inputs/NumberInput';
 import TextareaInput from '@/components/inputs/TextareaInput';
 import TextInput from '@/components/inputs/TextInput';
 import ResourceForm from '@/components/resource/ResourceForm';
-import type { PageProps } from '@/types';
+import type { PageProps } from '@/types/props';
 import { getSystem } from '@/utils/system';
 
 export default async function SubscriptionFormPage({ params }: PageProps) {
