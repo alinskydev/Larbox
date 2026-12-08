@@ -8,12 +8,15 @@ use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Middleware\HandleCors;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -28,8 +31,6 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (Throwable $e, $request) {
-            if (config('app.debug')) return null;
-
             $isProduction = app()->environment('production');
 
             if ($e instanceof NotFoundHttpException) {
@@ -64,7 +65,7 @@ return Application::configure(basePath: dirname(__DIR__))
             $message = $e->getMessage();
 
             if ($e instanceof ThrottleRequestsException) {
-                $message = __('Слишком много запросов.');
+                $message = __('Повторите попытку позже');
             }
 
             if (str_starts_with($message, 'SQLSTATE[22003]')) {
@@ -84,6 +85,23 @@ return Application::configure(basePath: dirname(__DIR__))
                 method_exists($e, 'getStatusCode') ? $e->getStatusCode() : 400,
                 method_exists($e, 'getHeaders') ? $e->getHeaders() : [],
             );
+        });
+
+        $exceptions->respond(function (Response $response, Throwable $e) {
+            if (config('app.debug') && $response instanceof JsonResponse) {
+                $response->setData([
+                    ...$response->getData(true),
+                    'debug' => [
+                        'message' => $e->getMessage(),
+                        'exception' => $e::class,
+                        'file' => $e->getFile(),
+                        'line' => $e->getLine(),
+                        'trace' => array_map(fn($item) => Arr::except($item, 'args'), $e->getTrace()),
+                    ],
+                ]);
+            }
+
+            return $response;
         });
     })
     ->booting(function () {
