@@ -32,7 +32,7 @@ return [
         'Idempotent-Replayed',
     ],
 
-    'exposed_headers' => [],
+    'exposed_headers' => ['Retry-After'],
 
     'max_age' => 0,
 

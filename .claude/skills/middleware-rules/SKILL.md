@@ -9,7 +9,7 @@ Cross-cutting middleware in `app/Middleware/` (`App\Middleware`), domain middlew
 
 ## Existing middleware
 - `App\Middleware\LocaleMiddleware` — whole API; `app()->setLocale()` from `Accept-Language` if it is a key of `singletons()->system->languages->active`, else `languages->main['code']`.
-- `App\Middleware\ConcurrentWritesPreventionMiddleware` — whole API; POST/PUT/PATCH/DELETE take `Cache::lock("http_write_lock:$id:$path", 60)`, `throw new ThrottleRequestsException()` if busy (429 `{message, seconds_left}`); skipped in `local`/`testing`.
+- `App\Middleware\ConcurrentWritesPreventionMiddleware` — whole API; POST/PUT/PATCH/DELETE take `Cache::lock("http_write_lock:$id:$path", 60)`, `throw new ThrottleRequestsException()` if busy (429 `{message}`, no `Retry-After`); skipped in `local`/`testing`.
 - `App\Middleware\IdempotencyMiddleware` — `admin`, `company`; POST with `Idempotency-Key`: caches a successful `JsonResponse` (`data` + `status`) for 600 s under `http_idempotency:$userId:$path:md5(key)`, replays it with header `Idempotent-Replayed: true`.
 - `Modules\User\Middleware\RoleMiddleware` — `admin`, `company`; `RoleHelper::canAccessRoute(user: user(), route: request()->route()->getName())`, else `throw new AccessDeniedHttpException()` (403, default message from `bootstrap/app.php`). The full route name is the permission.
 - `Modules\User\Middleware\UserSuperadminMiddleware` — `http/Admin/History`, `http/Admin/System`, `http/Admin/User` groups and the `update-credential` route in `http/Admin/Company/routes.php`; `user()->getService()->isSuperadmin()` (user id 1), else `abort(403, __('Данный раздел доступен только главному администратору'))` — the last `abort()` in middleware.

@@ -7,10 +7,8 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Middleware\HandleCors;
 use Illuminate\Http\Request;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
@@ -62,16 +60,6 @@ return Application::configure(basePath: dirname(__DIR__))
                 ], $e->status);
             }
 
-            if ($e instanceof ThrottleRequestsException) {
-                return response()->json(
-                    [
-                        'message' => $e->getMessage(),
-                        'seconds_left' => Arr::get($e->getHeaders(), 'Retry-After', 0),
-                    ],
-                    429,
-                );
-            }
-
             $message = $e->getMessage();
 
             if (str_starts_with($message, 'SQLSTATE[22003]')) {
@@ -89,6 +77,7 @@ return Application::configure(basePath: dirname(__DIR__))
             return response()->json(
                 ['message' => $message ?: __('Произошла ошибка')],
                 method_exists($e, 'getStatusCode') ? $e->getStatusCode() : 400,
+                method_exists($e, 'getHeaders') ? $e->getHeaders() : [],
             );
         });
     })
