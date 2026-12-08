@@ -24,9 +24,20 @@ class CompanyRequest extends ResourceFormRequest
             ),
             'address' => 'required|string|max:255',
 
-            'telegram_chats' => 'array|max:5',
-            'telegram_chats.*.name' => 'required|string|max:255',
-            'telegram_chats.*.chat_id' => 'required|integer',
+            'credential.telegram_chats' => 'array|max:5',
+            'credential.telegram_chats.*.name' => 'required|string|max:255',
+            'credential.telegram_chats.*.chat_id' => 'required|integer',
         ];
+    }
+
+    protected function passedValidation(): void
+    {
+        parent::passedValidation();
+
+        $this->model->fillRelations(
+            oneToOne: [
+                'credential' => $this->validatedData['credential'] ?? [],
+            ],
+        );
     }
 }

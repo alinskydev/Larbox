@@ -12,6 +12,7 @@ class CompanySearch extends Search
         'parent',
         'creator.profile',
         'subscription',
+        'credential',
         'director.profile',
         'director.roles',
     ];
