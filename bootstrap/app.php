@@ -64,7 +64,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             $message = $e->getMessage();
 
-            if ($e instanceof ThrottleRequestsException) {
+            if ($e instanceof ThrottleRequestsException && isset($e->getHeaders()['Retry-After'])) {
                 $message = __('Повторите попытку позже');
             }
 
