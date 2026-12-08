@@ -17,7 +17,7 @@ class CredentialResource extends Resource
 
         return array_replace_recursive($data, [
             'store' => [
-                'password' => $this->store['password'] !== '',
+                'password' => !empty($this->store['password']),
             ],
         ]);
     }
