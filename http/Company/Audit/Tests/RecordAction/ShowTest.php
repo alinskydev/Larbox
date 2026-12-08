@@ -11,7 +11,7 @@ class ShowTest extends _TestCase
             query: [
                 'auditable_type' => 'product',
             ],
-            assertStatus: 400,
+            assertStatus: 404,
         );
     }
 }

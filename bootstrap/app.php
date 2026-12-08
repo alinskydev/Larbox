@@ -35,7 +35,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
             if ($e instanceof NotFoundHttpException) {
                 if ($e->getPrevious() instanceof ModelNotFoundException) {
-                    return response()->json(['message' => __('Запись не найдена')], 400);
+                    return response()->json(['message' => __('Запись не найдена')], 404);
                 } else {
                     return response()->json(['message' => __('Страница не найдена')], 404);
                 }

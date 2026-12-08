@@ -10,7 +10,7 @@ Canonical: `http/Company/Trade/Filters/SaleFilter.php`, `http/Company/Product/Fi
 
 ## How it is applied (`App\Controllers\ResourceController`)
 - Constructor middleware: `$this->filter->process($this->search->query)` — return value ignored; covers index, show, restore and custom actions using `$this->search->query`.
-- `resolveRouteModel()` (called by the global `Route::bind('model')` in `AppServiceProvider`): `$this->filter->process($this->model->query())->where(<key>, $value)->firstOrFail()` — return value used; covers update, delete, custom `{model}` actions and `ResourceFormRequest::$model`. Foreign records → 400 «Запись не найдена».
+- `resolveRouteModel()` (called by the global `Route::bind('model')` in `AppServiceProvider`): `$this->filter->process($this->model->query())->where(<key>, $value)->firstOrFail()` — return value used; covers update, delete, custom `{model}` actions and `ResourceFormRequest::$model`. Foreign records → 404 «Запись не найдена».
 - So `process()` must modify the given builder in place **and** return it; never clone or build a new query. It runs twice on `{model}` requests — keep it stateless.
 - Not applied to `$this->model->query()` or `X::query()` in custom code (`NestedSetController::tree/move`) — only model `$autoFilters` apply there.
 - It narrows model `$autoFilters` (`App\Base\Model::newQuery()`, table-qualified `"$table.$field"`, skipped without a user): Product/Stock/Trade/Audit/Seo models auto-scope to `holding_companies` (`modules/Trade/Models/Sale.php`), `Product\Models\Price` to `current_company`. `Company` and `User` have no auto filters — their Filters are the only scoping.
