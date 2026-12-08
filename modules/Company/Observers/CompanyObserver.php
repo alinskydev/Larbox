@@ -37,14 +37,4 @@ class CompanyObserver
             $category->makeRoot()->safelySave();
         }
     }
-
-    public function deleted(Company $model): void
-    {
-        $model->children()->delete();
-    }
-
-    public function restored(Company $model): void
-    {
-        $model->children()->restore();
-    }
 }
