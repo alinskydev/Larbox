@@ -17,6 +17,10 @@ use Modules\User\Models\User;
 
 class CompanyRequest extends ResourceFormRequest
 {
+    protected array $defaults = [
+        'credential.telegram_chats' => [],
+    ];
+
     protected array $rawFields = [
         'director.password',
         'director.password_confirmation',

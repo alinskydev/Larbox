@@ -7,6 +7,10 @@ use App\Requests\ResourceFormRequest;
 
 class CompanyRequest extends ResourceFormRequest
 {
+    protected array $defaults = [
+        'credential.telegram_chats' => [],
+    ];
+
     protected array $fileUploads = [
         'logo' => [
             'source' => 'local',
