@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Middleware\HandleCors;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -61,6 +62,10 @@ return Application::configure(basePath: dirname(__DIR__))
             }
 
             $message = $e->getMessage();
+
+            if ($e instanceof ThrottleRequestsException) {
+                $message = __('Слишком много запросов.');
+            }
 
             if (str_starts_with($message, 'SQLSTATE[22003]')) {
                 $message = __('Значение превышает лимит');
