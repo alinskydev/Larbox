@@ -26,17 +26,16 @@ export function useRequest() {
         });
     }
 
-    function showError({ message, errors }: ApiError): void {
-        setErrors(errors);
+    function showError(error: ApiError): void {
+        setErrors(error.errors);
 
-        if (!errors) {
-            toast(message, 'error');
+        if (!error.errors) {
+            toast(error.message, 'error');
             return;
         }
 
-        for (const [field, [text]] of Object.entries(errors)) {
-            const hasField = document.getElementById(field) !== null;
-            if (!hasField) toast(text, 'error');
+        for (const [field, messages] of Object.entries(error.errors)) {
+            if (!document.getElementById(field)) toast(messages[0]!, 'error');
         }
     }
 

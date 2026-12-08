@@ -1,12 +1,16 @@
 export type Params = Record<string, string | string[]>;
 
-type Data = Record<string, unknown> | null | undefined;
+export function dataGet(data: any, path: string): unknown {
+    if (data?.[path] !== undefined) return data[path];
 
-export function dataGet(data: unknown, path: string): unknown {
-    return (data as Data)?.[path] ?? path.split('.').reduce((value, key) => (value as Data)?.[key], data);
+    for (const key of path.split('.')) {
+        data = data?.[key];
+    }
+
+    return data;
 }
 
-export function toArray<T>(value: T | T[] | null | undefined): T[] {
+export function toArray<T>(value?: T | T[] | null): T[] {
     if (value === null || value === undefined) return [];
 
     return Array.isArray(value) ? value : [value];
@@ -28,13 +32,12 @@ export function toApiQuery(params: Params): string {
     const apiParams: Params = {};
 
     for (const [name, value] of Object.entries(params)) {
-        const apiName = name.replace(/\.(\d+)$/, '[$1]').replace(/^filter\.([^[]+)/, 'filter[$1]');
+        const apiName = name
+            .replace(/\.(\d+)$/, '[$1]')
+            .replace(/^filter\.([^[]+)/, 'filter[$1]');
+
         apiParams[apiName] = value;
     }
 
     return toQuery(apiParams);
-}
-
-export function fileName(url: string): string {
-    return decodeURIComponent(url.slice(url.lastIndexOf('/') + 1));
 }

@@ -7,14 +7,15 @@ import { getLocale } from '@/utils/locale';
 import { parseResponse } from '@/utils/response';
 
 export async function request<T>(method: string, url: string, body?: FormData): Promise<ApiResponse<T>> {
-    const token = (await cookies()).get('token');
+    const cookieStore = await cookies();
+    const token = cookieStore.get('token')?.value ?? '';
 
     const response = await fetch(`${apiUrl}/${url}`, {
         method,
         headers: {
             'Accept': 'application/json',
             'Accept-Language': await getLocale(),
-            'Authorization': token?.value ?? '',
+            'Authorization': token,
         },
         body,
     });

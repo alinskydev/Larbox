@@ -4,20 +4,25 @@ import en from '@/lang/en.json';
 import uz from '@/lang/uz.json';
 import { getSystem } from '@/utils/system';
 
-const translations: Record<string, Record<string, string>> = { en, uz };
+const dictionaries: Record<string, Record<string, string>> = { en, uz };
 
 export async function getLocale(): Promise<string> {
-    const locale = (await cookies()).get('locale')?.value ?? defaultLocale;
+    const cookieStore = await cookies();
+    const locale = cookieStore.get('locale')?.value ?? defaultLocale;
 
     return Object.hasOwn(languages, locale) ? locale : defaultLocale;
 }
 
 export async function getTranslations(): Promise<Record<string, string>> {
+    const cookieStore = await cookies();
     const locale = await getLocale();
-    const isGuest = !(await cookies()).has('token');
-    const system = isGuest ? null : await getSystem().catch(() => null);
+    const texts = dictionaries[locale] ?? {};
 
-    return { ...translations[locale], ...system?.translations.fields };
+    if (!cookieStore.has('token')) return texts;
+
+    const system = await getSystem().catch(() => null);
+
+    return { ...texts, ...system?.translations.fields };
 }
 
 export async function getTranslator(): Promise<(text: string) => string> {

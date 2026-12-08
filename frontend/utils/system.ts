@@ -2,7 +2,11 @@ import { cache } from 'react';
 import { get } from '@/utils/api';
 
 interface System {
-    enums: Record<string, Record<string, Record<string, string>>>;
+    enums: {
+        Company: {
+            SubscriptionRecordLimit: Record<string, string>;
+        };
+    };
     translations: {
         fields: Record<string, string>;
     };

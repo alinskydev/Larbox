@@ -25,7 +25,7 @@ export async function sendRequest(method: string, url: string, data = new FormDa
         body.append(name.replace(/\.(\w+)/g, '[$1]'), value);
     }
 
-    const response = await request<unknown>('POST', url, body);
+    const response = await request('POST', url, body);
 
     if (response.ok || response.status === 401) revalidatePath('/', 'layout');
 
@@ -35,30 +35,35 @@ export async function sendRequest(method: string, url: string, data = new FormDa
 export async function searchRecords(url: string, params: Params, search = ''): Promise<RecordOption[]> {
     const nameField = url.startsWith('common/record') ? 'value' : 'name';
     const query = toApiQuery({ ...params, [`filter.${nameField}`]: search });
+    const { ok, data } = await request<Paginated<RecordOption & { value: string }>>('GET', `${url}?${query}`);
 
-    const { ok, data } = await request<Paginated<{ id: number; name: string; value: string }>>('GET', `${url}?${query}`);
+    if (!ok) return [];
 
-    return ok ? data.data.map((record) => ({ id: record.id, name: record[nameField] })) : [];
+    return data.data.map((record) => ({ id: record.id, name: record[nameField] }));
 }
 
 export async function saveToken(token: string): Promise<void> {
-    const isSecure = (await headers()).get('x-forwarded-proto') === 'https';
+    const cookieStore = await cookies();
+    const requestHeaders = await headers();
 
-    (await cookies()).set('token', token, {
+    cookieStore.set('token', token, {
         httpOnly: true,
         sameSite: 'lax',
-        secure: isSecure,
+        secure: requestHeaders.get('x-forwarded-proto') === 'https',
         maxAge: 60 * 60 * 24 * 3,
     });
 }
 
 export async function logout(): Promise<void> {
     await request('POST', 'common/auth/logout').catch(() => null);
-    (await cookies()).delete('token');
+
+    const cookieStore = await cookies();
+    cookieStore.delete('token');
 
     redirect('/common/auth/login');
 }
 
 export async function setLocale(locale: string): Promise<void> {
-    (await cookies()).set('locale', locale, { maxAge: 60 * 60 * 24 * 365 });
+    const cookieStore = await cookies();
+    cookieStore.set('locale', locale, { maxAge: 60 * 60 * 24 * 365 });
 }
