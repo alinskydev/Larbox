@@ -11,11 +11,13 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Modules\Company\Models\Company;
+use Modules\Company\Models\Subscription;
 use Modules\Product\Models\Brand;
 use Modules\Product\Models\Category;
 use Modules\Product\Models\Option;
 use Modules\Product\Models\Product;
 use Modules\Product\Models\Specification;
+use Modules\Stock\Models\Stock;
 use Modules\User\Enums\UserTypeEnum;
 use Modules\User\Helpers\Role\RolePermissionHelper;
 use Modules\User\Models\Role;
@@ -92,6 +94,11 @@ class IndexController extends Controller
                     }),
                 field: 'name',
             ),
+            'company_subscription' => new RecordIndexParamsDTO(
+                query: Subscription::query(),
+                field: 'name',
+                isAccessible: UserTypeEnum::isAdminType(user()->type),
+            ),
             'product' => new RecordIndexParamsDTO(
                 query: Product::query()
                     ->with([
@@ -167,6 +174,11 @@ class IndexController extends Controller
             'product_specification' => new RecordIndexParamsDTO(
                 query: Specification::query(),
                 field: "name->>'$locale'",
+                isAccessible: UserTypeEnum::isCompanyType(user()->type),
+            ),
+            'stock' => new RecordIndexParamsDTO(
+                query: Stock::query(),
+                field: 'name',
                 isAccessible: UserTypeEnum::isCompanyType(user()->type),
             ),
             'user' => new RecordIndexParamsDTO(

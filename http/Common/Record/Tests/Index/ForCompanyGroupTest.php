@@ -106,4 +106,17 @@ class ForCompanyGroupTest extends _TestCase
             ],
         );
     }
+
+    public function test_type___stock(): void
+    {
+        $this->sendRequest(
+            path: 'stock',
+            query: [
+                'filter' => [
+                    'id' => [1, 2],
+                    'value' => 'stock',
+                ],
+            ],
+        );
+    }
 }
