@@ -8,12 +8,14 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Modules\System\Models\Setting;
+use Modules\System\Resources\SettingResource;
 
 class SettingController extends Controller
 {
     public function index(): JsonResponse
     {
-        return response()->json(singletons()->system->settings->items);
+        $settings = SettingResource::make(singletons()->system->settings->items)->resolve();
+        return response()->json($settings);
     }
 
     public function update(SettingRequest $request): JsonResponse
