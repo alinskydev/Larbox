@@ -8,7 +8,6 @@ use Modules\History\Search\StoreHttpLogSearch;
 class IndexTest extends _TestCase
 {
     use SearchFeatureTestTrait {
-        test_available_relations as private;
         test_show_with_deleted as private;
         test_show_only_deleted as private;
     }

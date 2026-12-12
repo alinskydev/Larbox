@@ -20,6 +20,10 @@ class StoreHttpLogSearch extends Search
 
     public int $pageSize = 10;
 
+    public array $relations = [
+        'creator.profile',
+    ];
+
     public array $filters = [
         'id' => SearchFilterTypeEnum::EQUAL_RAW,
         'creator_id' => SearchFilterTypeEnum::EQUAL_RAW,
