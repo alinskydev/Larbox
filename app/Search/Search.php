@@ -14,6 +14,7 @@ class Search
     public Builder $query;
 
     public array $relations = [];
+    public array $singleRelations = [];
     public array $filters = [];
     public array $sorts = [];
 
@@ -29,12 +30,12 @@ class Search
 
     public function with(array $params): static
     {
-        $params = Arr::flatten($params);
-        $params = array_intersect($params, $this->relations);
+        return $this->applyRelations($params, $this->relations);
+    }
 
-        $this->query->with($params);
-
-        return $this;
+    public function withSingle(array $params): static
+    {
+        return $this->applyRelations($params, $this->singleRelations);
     }
 
     public function filter(array $params): static
@@ -84,6 +85,16 @@ class Search
         if ($pageSize > 0 && $pageSize <= $this->pageSize) {
             $this->pageSize = $pageSize;
         }
+
+        return $this;
+    }
+
+    private function applyRelations(array $params, array $relations): static
+    {
+        $params = Arr::flatten($params);
+        $params = array_intersect($params, $relations);
+
+        $this->query->with($params);
 
         return $this;
     }

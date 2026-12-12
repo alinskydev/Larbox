@@ -67,7 +67,7 @@ class ResourceController extends Controller
 
     public function show(int $id)
     {
-        $model = $this->search->query->findOrFail($id);
+        $model = $this->search->withSingle((array)request()->query('with'))->query->findOrFail($id);
 
         if (ClassHelper::uses($model, SeoMetaModelTrait::class)) {
             $model->append(['seo_meta', 'seo_meta_as_array']);
