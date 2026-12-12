@@ -17,6 +17,8 @@
     <source>
         <include>
             <directory>app</directory>
+            <directory>modules</directory>
+            <directory>http</directory>
         </include>
     </source>
     <php>
