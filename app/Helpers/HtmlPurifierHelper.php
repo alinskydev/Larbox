@@ -2,18 +2,22 @@
 
 namespace App\Helpers;
 
+use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 use Mews\Purifier\Facades\Purifier;
 
 class HtmlPurifierHelper
 {
-    public static function process(string|array $data): array
+    public static function process(array $data, array $htmlFields): array
     {
-        $data = (array)$data;
+        $data = Arr::dot($data);
 
-        array_walk_recursive($data, function (&$value, $key) {
-            $value = is_string($value) ? Purifier::clean($value) : $value;
-        });
+        foreach ($data as $key => &$value) {
+            if (is_string($value) && Str::is($htmlFields, $key)) {
+                $value = Purifier::clean($value);
+            }
+        }
 
-        return $data;
+        return Arr::undot($data);
     }
 }

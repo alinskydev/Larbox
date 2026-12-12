@@ -90,22 +90,9 @@ class FormRequest extends BaseFormRequest
 
         $data = parent::validationData();
         $data = StringHelper::escapeTags($data, array_merge($this->rawFields, $this->htmlFields));
-
-        if ($this->htmlFields) {
-            $data = $this->purifyHtmlFields($data);
-        }
+        $data = HtmlPurifierHelper::process($data, $this->htmlFields);
 
         $this->merge($data);
-    }
-
-    private function purifyHtmlFields(array $data): array
-    {
-        $data = Arr::dot($data);
-
-        $htmlData = Arr::where($data, fn($value, $key) => Str::is($this->htmlFields, $key));
-        $htmlData = HtmlPurifierHelper::process($htmlData);
-
-        return Arr::undot(array_replace($data, $htmlData));
     }
 
     protected function passedValidation(): void
