@@ -33,6 +33,8 @@ class Specification extends Model
     use ModelSoftDeleteTrait;
     use RecordActionModelTrait;
 
+    public const OPTIONS_LIMIT = 20;
+
     protected $table = 'product_specification';
 
     protected $casts = [

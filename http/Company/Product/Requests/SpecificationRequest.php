@@ -4,13 +4,14 @@ namespace Http\Company\Product\Requests;
 
 use App\Requests\ResourceFormRequest;
 use App\Rules\UniqueRule;
+use Modules\Product\Models\Specification;
 
 class SpecificationRequest extends ResourceFormRequest
 {
     public function nonLocalizedRules(): array
     {
         return [
-            'options' => 'array|max:20',
+            'options' => 'array|max:' . Specification::OPTIONS_LIMIT,
             'options.*.id' => 'integer',
         ];
     }
