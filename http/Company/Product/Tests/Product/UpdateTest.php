@@ -15,7 +15,7 @@ class UpdateTest extends _TestCase
                 'category_id' => 4,
                 'brand_id' => 2,
                 'name' => 'Product 1',
-                'description' => 'Description 1',
+                'description' => FormHelper::localized('Description 1'),
                 'barcode' => '0000000000001',
                 ...FormHelper::deletableFiles(
                     field: 'image_list',
@@ -40,7 +40,7 @@ class UpdateTest extends _TestCase
             path: '2',
             body: [
                 'name' => 'Product 1-1',
-                'description' => 'Description 1-1',
+                'description' => FormHelper::localized('Description 1-1'),
                 'barcode' => '0000000000011',
                 ...FormHelper::deletableFiles(
                     field: 'image_list',

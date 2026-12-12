@@ -33,8 +33,8 @@ use Modules\User\Models\User;
  * @property string $name
  * @property string $full_name
  * @property string $slug
- * @property ?string $description
  * @property string $barcode
+ * @property array $description
  * @property array $image_list
  * @property array $image_list_thumbs
  * @property string $created_at
@@ -59,6 +59,7 @@ class Product extends Model
     protected $table = 'product';
 
     protected $casts = [
+        'description' => 'array',
         'image_list' => AsImages::class . ':scaleDown_100|500',
         'image_list_thumbs' => 'array',
     ];
