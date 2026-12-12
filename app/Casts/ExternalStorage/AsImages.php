@@ -49,7 +49,7 @@ class AsImages implements CastsAttributes
             $model->updateQuietly([$thumbsKey => $result['files']]);
         }
 
-        return $value;
+        return array_map(fn($v) => config('integrations.storage.url') . "/$v", $value);
     }
 
     public function set($model, $key, $value, $attributes): mixed
