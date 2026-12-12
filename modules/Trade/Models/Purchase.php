@@ -34,6 +34,8 @@ use Modules\User\Models\User;
  */
 class Purchase extends Model
 {
+    public const PRODUCTS_LIMIT = 2000;
+
     protected $table = 'trade_purchase';
 
     protected array $autoFilters = [

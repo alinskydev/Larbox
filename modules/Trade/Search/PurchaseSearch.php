@@ -15,6 +15,10 @@ class PurchaseSearch extends Search
         'batch',
     ];
 
+    public array $singleRelations = [
+        'products',
+    ];
+
     public array $filters = [
         'id' => SearchFilterTypeEnum::EQUAL_RAW,
         'creator_id' => SearchFilterTypeEnum::EQUAL_RAW,

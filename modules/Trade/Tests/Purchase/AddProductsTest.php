@@ -3,6 +3,8 @@
 namespace Modules\Trade\Tests\Purchase;
 
 use Modules\Trade\Exceptions\PurchaseException;
+use Modules\Trade\Models\Purchase;
+use Modules\Trade\Models\PurchaseProduct;
 
 class AddProductsTest extends _TestCase
 {
@@ -22,6 +24,31 @@ class AddProductsTest extends _TestCase
         $this->assertChanges(
             callback: fn() => $this->addProducts(2),
             error: PurchaseException::NOT_PENDING,
+        );
+    }
+
+    public function test_error___limit_exceeded(): void
+    {
+        $purchase = $this->getPurchase(1);
+        $count = $purchase->products()->where('company_id', $purchase->company_id)->count();
+        $rows = [];
+
+        for ($i = $count; $i < Purchase::PRODUCTS_LIMIT; $i++) {
+            $rows[] = [
+                'company_id' => $purchase->company_id,
+                'purchase_id' => $purchase->id,
+                'product_id' => 100000 + $i,
+                'purchase_price' => 1000,
+                'sale_price' => 1500,
+                'quantity' => 1,
+            ];
+        }
+
+        PurchaseProduct::query()->insert($rows);
+
+        $this->assertChanges(
+            callback: fn() => $this->addProducts(1),
+            error: PurchaseException::LIMIT_EXCEEDED,
         );
     }
 

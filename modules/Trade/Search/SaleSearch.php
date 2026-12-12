@@ -14,6 +14,10 @@ class SaleSearch extends Search
         'stock',
     ];
 
+    public array $singleRelations = [
+        'products',
+    ];
+
     public array $filters = [
         'id' => SearchFilterTypeEnum::EQUAL_RAW,
         'creator_id' => SearchFilterTypeEnum::EQUAL_RAW,

@@ -13,6 +13,10 @@ class SpecificationSearch extends Search
         'company',
     ];
 
+    public array $singleRelations = [
+        'options',
+    ];
+
     public array $filters = [
         'id' => SearchFilterTypeEnum::EQUAL_RAW,
         'creator_id' => SearchFilterTypeEnum::EQUAL_RAW,
