@@ -16,7 +16,7 @@ class ShowTest extends _TestCase
         $this->sendRequest(
             path: '1',
             query: [
-                'with' => ['products'],
+                'with' => ['products.product'],
             ],
         );
     }

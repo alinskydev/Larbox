@@ -15,7 +15,7 @@ class SaleSearch extends Search
     ];
 
     public array $singleRelations = [
-        'products',
+        'products.product',
     ];
 
     public array $filters = [
