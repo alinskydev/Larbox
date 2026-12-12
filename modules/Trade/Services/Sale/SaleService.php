@@ -71,7 +71,6 @@ class SaleService extends ModelService
         $this->createTransactions(SaleTransactionTypeEnum::PAYMENT, $payments);
 
         $total = $this->model->products()
-            ->where('company_id', $this->model->company_id)
             ->sum(DB::raw('sale_price * sold_quantity'));
 
         $total = round($total, 2);
@@ -106,7 +105,6 @@ class SaleService extends ModelService
     private function returnProducts(array $products): void
     {
         $saleProducts = $this->model->products()
-            ->where('company_id', $this->model->company_id)
             ->whereIn('id', array_column($products, 'id'))
             ->get()
             ->keyBy('id');
@@ -145,7 +143,6 @@ class SaleService extends ModelService
 
         $amounts = $this->model->transactions()
             ->selectRaw('type, sum(amount) as amount')
-            ->where('company_id', $this->model->company_id)
             ->groupBy('type')
             ->pluck('amount', 'type');
 
