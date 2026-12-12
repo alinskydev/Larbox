@@ -22,7 +22,9 @@ class ProductExcelImportProcessRequest extends ExcelImportFormRequest
         'category_id',
         'brand_id',
         'barcode',
-        'description',
+        'description_en',
+        'description_ru',
+        'description_uz',
     ];
 
     public function nonLocalizedRules(): array
@@ -38,7 +40,7 @@ class ProductExcelImportProcessRequest extends ExcelImportFormRequest
     protected function additionalValidation(): void
     {
         $isCorrectExcel = $this->checkAndPrepareExcel(
-            lastColumn: 'E',
+            lastColumn: 'G',
             rowLimit: 10000,
         );
 
@@ -72,6 +74,7 @@ class ProductExcelImportProcessRequest extends ExcelImportFormRequest
             ->select([
                 'id',
                 DB::raw('LOWER(name) as name'),
+                'description',
             ])
             ->filterByNestedCompanies()
             ->whereNull('parent_id')
@@ -145,7 +148,9 @@ class ProductExcelImportProcessRequest extends ExcelImportFormRequest
                 record: $record,
                 rules: [
                     'name' => 'required|string|max:255',
-                    'description' => 'nullable|string|max:10000',
+                    'description_en' => 'nullable|string|max:10000',
+                    'description_ru' => 'nullable|string|max:10000',
+                    'description_uz' => 'nullable|string|max:10000',
                     'category_id' => 'required|integer|min:1',
                     'brand_id' => 'required|integer|min:1',
                     'barcode' => [
@@ -178,7 +183,13 @@ class ProductExcelImportProcessRequest extends ExcelImportFormRequest
 
             if (!$isCorrectExcelRow) return;
 
-            if (!$record['description']) Arr::forget($record, 'description');
+            $oldDescription = $record['id'] ? json_decode($model->description, true) : [];
+
+            $record['description'] = [
+                'en' => Arr::pull($record, 'description_en') ?? $oldDescription['en'] ?? null,
+                'ru' => Arr::pull($record, 'description_ru') ?? $oldDescription['ru'] ?? null,
+                'uz' => Arr::pull($record, 'description_uz') ?? $oldDescription['uz'] ?? null,
+            ];
         }
 
         $newRecordCount = count(array_filter($this->fileContent, fn($value) => !$value['id']));
