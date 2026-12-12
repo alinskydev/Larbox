@@ -28,6 +28,7 @@ return [
     'file' => 'File',
     'filter' => 'Filter',
     'filter.*' => 'Filter',
+    'id' => 'ID',
     'image' => 'Image',
     'image_list' => 'Images',
     'image_list.*' => 'Image',

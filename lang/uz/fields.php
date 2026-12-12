@@ -28,6 +28,7 @@ return [
     'file' => 'Fayl',
     'filter' => 'Filtr',
     'filter.*' => 'Filtr',
+    'id' => 'ID',
     'image' => 'Rasm',
     'image_list' => 'Rasmlar',
     'image_list.*' => 'Rasm',
