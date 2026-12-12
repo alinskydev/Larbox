@@ -24,6 +24,7 @@ return new class() extends Migration
                     $table->bigInteger('creator_id')->index();
                     $table->bigInteger('company_id')->index();
                     $table->bigInteger('specification_id')->index();
+                    $table->smallInteger('sort_index')->default(0);
                     $table->jsonb('name');
                     $table->timestamp('created_at')->index();
                     $table->timestamp('updated_at')->index();

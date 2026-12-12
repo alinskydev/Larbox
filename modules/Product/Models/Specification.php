@@ -72,7 +72,7 @@ class Specification extends Model
 
     public function options(): HasMany
     {
-        return $this->hasMany(Option::class, 'specification_id');
+        return $this->hasMany(Option::class, 'specification_id')->orderBy('sort_index');
     }
 
     protected static function booted(): void
