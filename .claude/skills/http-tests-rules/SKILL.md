@@ -44,6 +44,7 @@ Base classes in `app/Testing/` (`App\Testing\`), all with `CreatesApplicationTra
 ## Unit tests
 - `app/Testing/Unit/Tests/<Group>/<Class>Test.php`, namespace `App\Testing\Unit\Tests\<Group>`, extends `App\Testing\Unit\TestCase`.
 - Instantiate, call, assert, blank-line before assert (`$result = $rule->passes('phone', '...');` → `$this->assertTrue($result);`). Names `test_passed`, `test_failed_<reason>`, `test_<group>_passed_<case>`; groups marked `// Single`, `// Multiple`. User context: `setUser(2)`.
+- Many cases of one rule: one test with `#[DataProvider('<name>Cases')]` over `public static function <name>Cases(): array`, keyed by case description, one row per case (`Helpers/RoleHelperTest::accessCases()`: `canAccessRoute()` matrix, user routes set in-memory via `$user->allRoleRoutes`).
 
 ## Template
 ```php
