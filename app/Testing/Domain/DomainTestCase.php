@@ -56,9 +56,6 @@ abstract class DomainTestCase extends BaseTestCase
     abstract protected function getValues(): array;
 
     /**
-     * $error = null: callback must succeed, its exception is rethrown
-     * $error = <Entity>Exception::<ERROR>: callback must throw this error, its changes are rolled back
-     *
      * @param array<string, array{mixed, mixed}> $expected [key => [before, after]], unlisted values must stay the same
      */
     protected function assertChanges(callable $callback, array $expected = [], ?string $error = null): void
@@ -100,9 +97,6 @@ abstract class DomainTestCase extends BaseTestCase
         $this->assertEmpty($mismatches, implode("\n", $mismatches));
     }
 
-    /**
-     * Rolls back changes on exception, as in a failed request or command
-     */
     private function process(callable $callback): ?\Throwable
     {
         foreach ($this->connectionsToTransact as $name) {

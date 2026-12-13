@@ -4,6 +4,7 @@ namespace Modules\Company\Resources;
 
 use App\Base\Resource;
 use Illuminate\Support\Arr;
+use Modules\User\Enums\UserTypeEnum;
 
 class CredentialResource extends Resource
 {
@@ -11,7 +12,7 @@ class CredentialResource extends Resource
     {
         $data = parent::toArray($request);
 
-        if (!user()->getService()->isSuperadmin()) {
+        if (user()->type !== UserTypeEnum::ADMIN->value) {
             return Arr::only($data, ['telegram_chats']);
         }
 
