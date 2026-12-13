@@ -10,23 +10,23 @@ class DeleteTest extends _TestCase
     {
         $this->sendRequest(
             method: 'DELETE',
-            path: '4',
+            path: '5',
         );
     }
 
     public function test_restore(): void
     {
-        User::query()->where('id', 4)->delete();
+        User::query()->where('id', 5)->delete();
 
         $this->sendRequest(
             method: 'DELETE',
-            path: '4/restore',
+            path: '5/restore',
         );
     }
 
     public function test_error___self_delete(): void
     {
-        $this->authAsUser(4);
+        $this->authAsUser(5);
 
         user()->roles()->update([
             'routes' => ['company.*'],
@@ -34,7 +34,7 @@ class DeleteTest extends _TestCase
 
         $this->sendRequest(
             method: 'DELETE',
-            path: '4',
+            path: '5',
             assertStatus: 400,
         );
     }

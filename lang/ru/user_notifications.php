@@ -26,7 +26,7 @@ return [
         'text' => 'Процесс импорта Excel файла окончен',
     ],
     NotificationTypeEnum::EXCEL_IMPORT_FAILED->value => [
-        'label' => 'Ошибка при сборке Excel файла',
+        'label' => 'Ошибка при импорте Excel файла',
         'text' => 'Произошла ошибка при импорте вашего Excel файла. Текст ошибки: :message.',
     ],
 ];

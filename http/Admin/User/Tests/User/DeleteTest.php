@@ -10,17 +10,17 @@ class DeleteTest extends _TestCase
     {
         $this->sendRequest(
             method: 'DELETE',
-            path: '2',
+            path: '3',
         );
     }
 
     public function test_restore(): void
     {
-        User::query()->where('id', 2)->delete();
+        User::query()->where('id', 3)->delete();
 
         $this->sendRequest(
             method: 'DELETE',
-            path: '2/restore',
+            path: '3/restore',
         );
     }
 

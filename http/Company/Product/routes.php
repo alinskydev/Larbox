@@ -27,7 +27,7 @@ Route::prefix('product')
                 Route::apiResource('', CategoryController::class);
             });
 
-        Route::apiResource('option', OptionController::class)->except('restore');
+        Route::apiResource('option', OptionController::class)->only(['index', 'show']);
 
         Route::prefix('product')
             ->group(function () {

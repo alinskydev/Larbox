@@ -19,14 +19,17 @@ class UpdateTest extends _TestCase
                     oldKeys: [0],
                 ),
                 'address' => 'Address 1',
-                'telegram_chats' => [
-                    [
-                        'name' => 'Full name 1',
-                        'chat_id' => 1,
-                    ],
-                    [
-                        'name' => 'Full name 2',
-                        'chat_id' => 2,
+
+                'credential' => [
+                    'telegram_chats' => [
+                        [
+                            'name' => 'Full name 1',
+                            'chat_id' => 1,
+                        ],
+                        [
+                            'name' => 'Full name 2',
+                            'chat_id' => 2,
+                        ],
                     ],
                 ],
             ],

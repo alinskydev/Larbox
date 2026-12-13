@@ -21,6 +21,7 @@ class FormRequest extends BaseFormRequest
 
     protected array $defaults = [];
     protected array $rawFields = ['-'];
+    protected array $htmlFields = [];
 
     /** @var array<string, array{source: string, folder: string}> */
     protected array $fileUploads = [];
@@ -88,8 +89,8 @@ class FormRequest extends BaseFormRequest
         parent::prepareForValidation();
 
         $data = parent::validationData();
-        $data = StringHelper::escapeTags($data, $this->rawFields);
-        // $data = HtmlPurifierHelper::process($data);
+        $data = StringHelper::escapeTags($data, array_merge($this->rawFields, $this->htmlFields));
+        $data = HtmlPurifierHelper::process($data, $this->htmlFields);
 
         $this->merge($data);
     }

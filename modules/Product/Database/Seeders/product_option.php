@@ -10,17 +10,19 @@ return new class() extends Seeder
     {
         DB::table('product_option')->insert([
             [
-                'creator_id' => 2,
+                'creator_id' => 3,
                 'company_id' => 1,
                 'specification_id' => 1,
+                'sort_index' => 0,
                 'name' => DatabaseSeederHelper::localized('Option 1'),
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s'),
             ],
             [
-                'creator_id' => 2,
+                'creator_id' => 3,
                 'company_id' => 1,
                 'specification_id' => 1,
+                'sort_index' => 1,
                 'name' => DatabaseSeederHelper::localized('Option 2'),
                 'created_at' => date('Y-m-d H:i:s'),
                 'updated_at' => date('Y-m-d H:i:s'),

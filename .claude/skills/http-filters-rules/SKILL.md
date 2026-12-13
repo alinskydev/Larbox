@@ -10,7 +10,7 @@ Canonical: `http/Company/Trade/Filters/SaleFilter.php`, `http/Company/Product/Fi
 
 ## How it is applied (`App\Controllers\ResourceController`)
 - Constructor middleware: `$this->filter->process($this->search->query)` — return value ignored; covers index, show, restore and custom actions using `$this->search->query`.
-- `resolveRouteModel()` (called by the global `Route::bind('model')` in `AppServiceProvider`): `$this->filter->process($this->model->query())->where(<key>, $value)->firstOrFail()` — return value used; covers update, delete, custom `{model}` actions and `ResourceFormRequest::$model`. Foreign records → 400 «Запись не найдена».
+- `resolveRouteModel()` (called by the global `Route::bind('model')` in `AppServiceProvider`): `$this->filter->process($this->model->query())->where(<key>, $value)->firstOrFail()` — return value used; covers update, delete, custom `{model}` actions and `ResourceFormRequest::$model`. Foreign records → 404 «Запись не найдена».
 - So `process()` must modify the given builder in place **and** return it; never clone or build a new query. It runs twice on `{model}` requests — keep it stateless.
 - Not applied to `$this->model->query()` or `X::query()` in custom code (`NestedSetController::tree/move`) — only model `$autoFilters` apply there.
 - It narrows model `$autoFilters` (`App\Base\Model::newQuery()`, table-qualified `"$table.$field"`, skipped without a user): Product/Stock/Trade/Audit/Seo models auto-scope to `holding_companies` (`modules/Trade/Models/Sale.php`), `Product\Models\Price` to `current_company`. `Company` and `User` have no auto filters — their Filters are the only scoping.
@@ -29,7 +29,6 @@ Canonical: `http/Company/Trade/Filters/SaleFilter.php`, `http/Company/Product/Fi
 - Path: `'id'` when filtering the companies table itself (`Company/Company/Filters/CompanyFilter.php`, Admin `CompanyFilter`); table-qualified when the Search joins (`Company/Stock/Filters/StockFilter.php` → `'stock.company_id'`); `'relation->company_id'` filters through `whereHas` (supported, no usage yet).
 - Fixed type constraints belong here: `->where('type', UserTypeEnum::COMPANY_EMPLOYEE->value)` (`EmployeeFilter`, Company `RoleFilter`), `->whereIn('type', [...])` (`Admin/User/Filters/RoleFilter.php`).
 - Shared catalogs (readable across the holding via `$autoFilters`, writable only by own companies) scope non-read actions only: `->when(!in_array(request()->route()->getActionMethod(), ['index', 'show']), function ($q) { $q->filterByNestedCompanies(); })` (`Company/Product/Filters/ProductFilter.php`, `OptionFilter`, `SpecificationFilter`); list extra read actions (`'tree'` in `CategoryFilter`). Combine with other scopes before `->when()` (`BrandFilter`).
-- Role/action-dependent eager loading is allowed: `$query->when(user()->getService()->isSuperadmin() && !in_array(request()->route()->getActionMethod(), ['index', 'show']), function ($q) { $q->with(['credential']); });` then `return $query->filterBy...()` (Admin `CompanyFilter`).
 - Every Company-area resource controller has a Filter; omit it only for global or superadmin-only Admin data (`SubscriptionController`, `LanguageController`, `UserController`, `StoreHttpLogController`, Admin `NotificationController`).
 - Closures inside `when()` are multiline `function ($q) { ... }`, matching existing Filters.
 

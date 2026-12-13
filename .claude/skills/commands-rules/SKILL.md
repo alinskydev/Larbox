@@ -9,7 +9,7 @@ Location: `app/Console/Commands/<Group>/<Name>Command.php`, namespace `App\Conso
 Canonical: `app/Console/Commands/App/ProcessDBDailyCommand.php`, `app/Console/Commands/Larbox/DeployCommand.php`, `app/Console/Commands/Larbox/CreateFileForDeployCommand.php`.
 
 ## Groups
-- `App/` — project commands, prefix `app:`: `app:process_db_daily`, `app:remove_idle_db_connections` (scheduled), `app:run` (`RunCommand`, scratch "Run any script", body starts with `setUser(2);`).
+- `App/` — project commands, prefix `app:`: `app:process_db_daily`, `app:remove_idle_db_connections` (scheduled), `app:run` (`RunCommand`, scratch "Run any script", body starts with `setUser(3);`).
 - `Larbox/` — starter-kit tooling, prefix `larbox:`: `migrate`, `test`, `deploy`, `create_file_for_deploy`, `collect_translations`, `export_postman_collection`.
 - `Examples/` — demo commands, prefix `examples:` (`send_company_products_by_telegram`, `test_file_upload_security`); disabled by `$this->error('This command is disabled and cannot be executed.'); return;` as the first lines of `handle()`.
 - `Deploy/` — not commands: one-time scripts created by `larbox:create_file_for_deploy`, run by `larbox:deploy` (directory is created on demand, absent now).

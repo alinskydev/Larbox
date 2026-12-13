@@ -9,7 +9,7 @@ class ProfileResource extends Resource
     public function toArray($request): array
     {
         return array_replace_recursive(parent::toArray($request), [
-            'full_name' => "$this->last_name $this->first_name",
+            'full_name' => trim("$this->last_name $this->first_name"),
         ]);
     }
 }

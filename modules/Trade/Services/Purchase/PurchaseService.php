@@ -43,6 +43,12 @@ class PurchaseService extends ModelService
                 uniqueBy: ['company_id', 'purchase_id', 'product_id'],
                 update: ['purchase_price', 'sale_price', 'quantity'],
             );
+
+            $count = $this->model->products()->count();
+
+            if ($count > Purchase::PRODUCTS_LIMIT) {
+                throw new PurchaseException(PurchaseException::LIMIT_EXCEEDED, ['limit' => Purchase::PRODUCTS_LIMIT]);
+            }
         });
     }
 
@@ -52,7 +58,6 @@ class PurchaseService extends ModelService
             $this->lockAndEnsurePending();
 
             $this->model->products()
-                ->where('company_id', $this->model->company_id)
                 ->whereIn('product_id', $productIds)
                 ->delete();
         });
@@ -79,7 +84,6 @@ class PurchaseService extends ModelService
             ->select('company_id')
             ->selectRaw('cast(? as bigint), cast(? as bigint)', $bindings)
             ->addSelect(['product_id', 'purchase_price', 'quantity'])
-            ->where('company_id', $this->model->company_id)
             ->where('purchase_id', $this->model->id);
 
         StockProduct::query()->insertUsing(columns: $columns, query: $productsQuery);
@@ -89,7 +93,6 @@ class PurchaseService extends ModelService
     {
         $rows = PurchaseProduct::query()
             ->select(['company_id', 'product_id', 'sale_price as price'])
-            ->where('company_id', $this->model->company_id)
             ->where('purchase_id', $this->model->id)
             ->getQuery()
             ->get()

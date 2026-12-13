@@ -15,7 +15,7 @@ class StorageController extends Controller
 
     public function upload(): JsonResponse
     {
-        $files = $this->processFiles(request()->files->get('files', []));
+        $files = array_map(fn($value) => 'test_data/images/1.png', request()->files->get('files', []));
         return response()->json(['files' => $files]);
     }
 

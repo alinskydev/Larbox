@@ -19,6 +19,10 @@ class ProductRequest extends ResourceFormRequest
 {
     use SeoMetaFormRequestTrait;
 
+    protected array $htmlFields = [
+        'description.*',
+    ];
+
     protected array $imageUploads = [
         'image_list.*' => [
             'source' => 'external',
@@ -76,7 +80,6 @@ class ProductRequest extends ResourceFormRequest
                     ),
                 ),
             ],
-            'description' => 'nullable|string|max:10000',
             'barcode' => [
                 'required',
                 'digits_between:5,13',
@@ -100,6 +103,13 @@ class ProductRequest extends ResourceFormRequest
                 ),
             ],
             'options.*' => 'required|integer|distinct',
+        ];
+    }
+
+    public function localizedRules(): array
+    {
+        return [
+            'description' => 'nullable|string|max:10000',
         ];
     }
 

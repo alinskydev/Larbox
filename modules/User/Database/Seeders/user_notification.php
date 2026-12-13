@@ -29,7 +29,7 @@ return new class() extends Seeder
             ],
             [
                 'creator_id' => 1,
-                'recipient_id' => 2,
+                'recipient_id' => 3,
                 'type' => NotificationTypeEnum::MESSAGE->value,
                 'params' => json_encode([
                     'text' => 'Text 3',

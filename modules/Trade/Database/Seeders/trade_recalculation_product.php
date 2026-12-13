@@ -9,14 +9,14 @@ return new class() extends Seeder
     {
         DB::table('trade_recalculation_product')->insert([
             [
-                'creator_id' => 2,
+                'creator_id' => 3,
                 'company_id' => 1,
                 'product_id' => 1,
                 'price' => 1000,
                 'created_at' => date('Y-m-d H:i:s'),
             ],
             [
-                'creator_id' => 2,
+                'creator_id' => 3,
                 'company_id' => 1,
                 'product_id' => 1,
                 'price' => 2000,

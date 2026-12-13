@@ -6,8 +6,10 @@ use App\Base\Model;
 use App\Observers\CompanyIdObserver;
 use App\Observers\CreatorIdObserver;
 use App\Observers\IPObserver;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Modules\History\Observers\StoreHttpLogObserver;
 use Modules\History\Resources\StoreHttpLogResource;
+use Modules\User\Models\User;
 
 /**
  * @property int $id
@@ -20,6 +22,8 @@ use Modules\History\Resources\StoreHttpLogResource;
  * @property array $additional
  * @property ?string $ip
  * @property string $created_at
+ *
+ * @property User $creator
  *
  * @property class-string<StoreHttpLogResource> $resourceClass
  */
@@ -37,6 +41,11 @@ class StoreHttpLog extends Model
     ];
 
     public string $resourceClass = StoreHttpLogResource::class;
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'creator_id')->withTrashed();
+    }
 
     protected static function booted(): void
     {

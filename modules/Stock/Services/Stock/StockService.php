@@ -23,7 +23,6 @@ class StockService extends ModelService
         DatabaseTransactionHelper::lockModel($this->model);
 
         $stockProducts = Product::query()
-            ->where('company_id', $this->model->company_id)
             ->where('stock_id', $this->model->id)
             ->whereIn('product_id', array_column($products, 'product_id'))
             ->where('quantity', '>', 0)

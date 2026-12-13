@@ -13,4 +13,5 @@ npm-debug.log
 /phpunit.xml
 yarn-error.log
 
+*_AUDIT.md
 TASK.md

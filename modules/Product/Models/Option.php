@@ -18,6 +18,7 @@ use Modules\User\Models\User;
  * @property int $creator_id
  * @property int $company_id
  * @property int $specification_id
+ * @property int $sort_index
  * @property array $name
  * @property string $created_at
  * @property string $updated_at

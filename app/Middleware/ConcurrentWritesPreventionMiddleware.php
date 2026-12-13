@@ -35,7 +35,7 @@ class ConcurrentWritesPreventionMiddleware
                 }
             }
 
-            throw new ThrottleRequestsException();
+            throw new ThrottleRequestsException(__('Аналогичный запрос уже выполняется, повторите попытку'));
         } else {
             return $next($request);
         }

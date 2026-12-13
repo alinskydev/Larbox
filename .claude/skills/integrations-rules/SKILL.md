@@ -62,7 +62,7 @@ Canonical: `integrations/Store/Services/StoreBaseService.php`, `integrations/Sto
   - Storage: `post api/get/images` (`get-images`), `post api/upload` (`upload`).
   - Telegram: see telegram-rules.
 - Controllers: `Http\Emulator\<Name>\Controllers\<Entity>Controller extends App\Controllers\Controller` (`AuthController`, `ProductController`, `StorageController`, `TelegramController`).
-  - They return a fake `response()->json([...])` shaped like the real API (tokens/ids from `StringHelper::uuid()`; Storage maps each posted `files` item to `['original' => ['raw' => 'test_data/images/1.png']]`) or `$this->successResponse()`.
+  - They return a fake `response()->json([...])` shaped like the real API (tokens/ids from `StringHelper::uuid()`; Storage `upload` returns the path `'test_data/images/1.png'` per file, as the real service, `get/images` maps each item to `['original' => ['raw' => 'test_data/images/1.png']]`) or `$this->successResponse()`.
   - No FormRequests, validation or DB access; at most `request()` reads.
 - Tests: `http/Emulator/<Name>/Tests/<Entity>Test.php`, one `test_<action>` per route calling `$this->sendRequest(method: ..., path: ...)`. `_TestCase extends PostmanTestCase` sets only `$requestUrl = 'emulator/<name>'` (no `$userId`).
 - Every new remote path needs a matching emulator route, controller method and test.

@@ -29,8 +29,8 @@ return new class() extends Migration
                     $table->string('name');
                     $table->string('full_name');
                     $table->string('slug')->index();
-                    $table->text('description')->nullable();
                     $table->string('barcode')->index();
+                    $table->jsonb('description');
                     $table->json('image_list')->default('[]');
                     $table->json('image_list_thumbs')->default('[]');
                     $table->timestamp('created_at')->index();

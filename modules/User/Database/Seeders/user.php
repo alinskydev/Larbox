@@ -22,6 +22,16 @@ return new class() extends Seeder
             ],
             [
                 'creator_id' => 1,
+                'company_id' => null,
+                'type' => UserTypeEnum::ADMIN->value,
+                'username' => 'regular_admin@local.host',
+                'password' => Hash::make('User_1234'),
+                'phone' => '998010000003',
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
+            ],
+            [
+                'creator_id' => 1,
                 'company_id' => 1,
                 'type' => UserTypeEnum::COMPANY_DIRECTOR->value,
                 'username' => 'director_1@local.host',
@@ -41,7 +51,7 @@ return new class() extends Seeder
                 'updated_at' => date('Y-m-d H:i:s'),
             ],
             [
-                'creator_id' => 2,
+                'creator_id' => 3,
                 'company_id' => 1,
                 'type' => UserTypeEnum::COMPANY_EMPLOYEE->value,
                 'username' => 'employee_1@local.host',

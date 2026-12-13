@@ -4,29 +4,29 @@ use Modules\User\Enums\NotificationTypeEnum;
 
 return [
     NotificationTypeEnum::ANNOUNCEMENT->value => [
-        'label' => 'Объявление',
+        'label' => 'Announcement',
         'text' => ':text',
     ],
     NotificationTypeEnum::MESSAGE->value => [
-        'label' => 'Сообщение',
+        'label' => 'Message',
         'text' => ':text',
     ],
 
     NotificationTypeEnum::EXCEL_EXPORT_COMPLETED->value => [
-        'label' => 'Excel файл собран',
-        'text' => 'Ваш Excel файл был успешно собран',
+        'label' => 'Excel file is ready',
+        'text' => 'Your Excel file has been successfully generated',
     ],
     NotificationTypeEnum::EXCEL_EXPORT_FAILED->value => [
-        'label' => 'Ошибка при сборке Excel файла',
-        'text' => 'Произошла ошибка при сборке вашего Excel файла. Текст ошибки: :message.',
+        'label' => 'Excel file generation error',
+        'text' => 'An error occurred while generating your Excel file. Error: :message.',
     ],
 
     NotificationTypeEnum::EXCEL_IMPORT_COMPLETED->value => [
-        'label' => 'Excel файл импортирован',
-        'text' => 'Процесс импорта Excel файла окончен',
+        'label' => 'Excel file imported',
+        'text' => 'The Excel file import has been completed',
     ],
     NotificationTypeEnum::EXCEL_IMPORT_FAILED->value => [
-        'label' => 'Ошибка при сборке Excel файла',
-        'text' => 'Произошла ошибка при импорте вашего Excel файла. Текст ошибки: :message.',
+        'label' => 'Excel file import error',
+        'text' => 'An error occurred while importing your Excel file. Error: :message.',
     ],
 ];

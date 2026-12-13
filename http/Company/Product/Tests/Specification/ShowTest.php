@@ -10,4 +10,14 @@ class ShowTest extends _TestCase
             path: '1',
         );
     }
+
+    public function test_success___single_relations(): void
+    {
+        $this->sendRequest(
+            path: '1',
+            query: [
+                'with' => ['options'],
+            ],
+        );
+    }
 }

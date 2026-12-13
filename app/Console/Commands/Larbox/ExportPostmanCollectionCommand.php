@@ -4,6 +4,7 @@ namespace App\Console\Commands\Larbox;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Env;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -19,6 +20,8 @@ class ExportPostmanCollectionCommand extends Command
 
     public function handle(): void
     {
+        Env::getRepository()->set('LARBOX_EXPORT_POSTMAN', '1');
+
         $path = base_path('storage/larbox');
 
         if (!is_dir($path)) {

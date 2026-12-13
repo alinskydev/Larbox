@@ -33,6 +33,8 @@ class Specification extends Model
     use ModelSoftDeleteTrait;
     use RecordActionModelTrait;
 
+    public const OPTIONS_LIMIT = 20;
+
     protected $table = 'product_specification';
 
     protected $casts = [
@@ -70,7 +72,7 @@ class Specification extends Model
 
     public function options(): HasMany
     {
-        return $this->hasMany(Option::class, 'specification_id');
+        return $this->hasMany(Option::class, 'specification_id')->orderBy('sort_index');
     }
 
     protected static function booted(): void

@@ -19,7 +19,7 @@ class IndexTest extends _TestCase
     {
         $this->sendRequestWithFilters([
             'id' => 1,
-            'creator_id' => 2,
+            'creator_id' => 3,
             'company_id' => 1,
             'stock_id' => 1,
             'status' => SaleStatusEnum::COMPLETED->value,

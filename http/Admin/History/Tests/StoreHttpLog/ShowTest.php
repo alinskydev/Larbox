@@ -8,7 +8,7 @@ class ShowTest extends _TestCase
     {
         $this->sendRequest(
             path: '1',
-            assertStatus: 400,
+            assertStatus: 404,
         );
     }
 }

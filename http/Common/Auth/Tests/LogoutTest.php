@@ -4,7 +4,7 @@ namespace Http\Common\Auth\Tests;
 
 class LogoutTest extends _TestCase
 {
-    public int $userId = 2;
+    public int $userId = 3;
 
     public function test_success(): void
     {

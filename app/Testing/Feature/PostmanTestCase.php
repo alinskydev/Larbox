@@ -20,7 +20,7 @@ class PostmanTestCase extends BaseTestCase
     }
 
     protected bool $shouldShowDetailedError;
-    protected bool $shouldExportToPostman = true;
+    protected bool $shouldExportToPostman;
 
     protected $defaultHeaders = [
         'Accept' => 'application/json',
@@ -57,6 +57,7 @@ class PostmanTestCase extends BaseTestCase
         parent::setUp();
 
         $this->shouldShowDetailedError = config('larbox.testing.show_detailed_error');
+        $this->shouldExportToPostman = getenv('LARBOX_EXPORT_POSTMAN') && !getenv('INFECTION');
 
         static::$postmanFilePath = storage_path('larbox/_postman.json');
 

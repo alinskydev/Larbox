@@ -4,29 +4,29 @@ use Modules\User\Enums\NotificationTypeEnum;
 
 return [
     NotificationTypeEnum::ANNOUNCEMENT->value => [
-        'label' => 'Объявление',
+        'label' => 'E’lon',
         'text' => ':text',
     ],
     NotificationTypeEnum::MESSAGE->value => [
-        'label' => 'Сообщение',
+        'label' => 'Xabar',
         'text' => ':text',
     ],
 
     NotificationTypeEnum::EXCEL_EXPORT_COMPLETED->value => [
-        'label' => 'Excel файл собран',
-        'text' => 'Ваш Excel файл был успешно собран',
+        'label' => 'Excel fayl tayyor',
+        'text' => 'Excel faylingiz muvaffaqiyatli tayyorlandi',
     ],
     NotificationTypeEnum::EXCEL_EXPORT_FAILED->value => [
-        'label' => 'Ошибка при сборке Excel файла',
-        'text' => 'Произошла ошибка при сборке вашего Excel файла. Текст ошибки: :message.',
+        'label' => 'Excel faylni tayyorlashda xatolik',
+        'text' => 'Excel faylingizni tayyorlashda xatolik yuz berdi. Xatolik matni: :message.',
     ],
 
     NotificationTypeEnum::EXCEL_IMPORT_COMPLETED->value => [
-        'label' => 'Excel файл импортирован',
-        'text' => 'Процесс импорта Excel файла окончен',
+        'label' => 'Excel fayl import qilindi',
+        'text' => 'Excel faylni import qilish jarayoni yakunlandi',
     ],
     NotificationTypeEnum::EXCEL_IMPORT_FAILED->value => [
-        'label' => 'Ошибка при сборке Excel файла',
-        'text' => 'Произошла ошибка при импорте вашего Excel файла. Текст ошибки: :message.',
+        'label' => 'Excel faylni import qilishda xatolik',
+        'text' => 'Excel faylingizni import qilishda xatolik yuz berdi. Xatolik matni: :message.',
     ],
 ];

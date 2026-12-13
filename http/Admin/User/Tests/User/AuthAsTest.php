@@ -8,7 +8,7 @@ class AuthAsTest extends _TestCase
     {
         $this->sendRequest(
             method: 'PATCH',
-            path: '2/auth-as',
+            path: '3/auth-as',
         );
     }
 }

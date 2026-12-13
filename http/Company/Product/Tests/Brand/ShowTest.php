@@ -15,7 +15,7 @@ class ShowTest extends _TestCase
 
     public function test_success___same_creator(): void
     {
-        Brand::query()->where('id', 1)->update(['creator_id' => 2]);
+        Brand::query()->where('id', 1)->update(['creator_id' => 3]);
 
         user()->roles()->update([
             'routes' => [
@@ -40,7 +40,7 @@ class ShowTest extends _TestCase
 
         $this->sendRequest(
             path: '1',
-            assertStatus: 400,
+            assertStatus: 404,
         );
     }
 }

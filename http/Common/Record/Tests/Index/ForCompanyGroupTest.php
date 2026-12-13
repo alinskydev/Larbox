@@ -4,7 +4,7 @@ namespace Http\Common\Record\Tests\Index;
 
 class ForCompanyGroupTest extends _TestCase
 {
-    public int $userId = 2;
+    public int $userId = 3;
 
     public function test_type___product(): void
     {
@@ -102,6 +102,19 @@ class ForCompanyGroupTest extends _TestCase
                 'filter' => [
                     'id' => [1, 2],
                     'value' => 'specification',
+                ],
+            ],
+        );
+    }
+
+    public function test_type___stock(): void
+    {
+        $this->sendRequest(
+            path: 'stock',
+            query: [
+                'filter' => [
+                    'id' => [1, 2],
+                    'value' => 'stock',
                 ],
             ],
         );

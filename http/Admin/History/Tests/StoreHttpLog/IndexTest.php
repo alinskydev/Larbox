@@ -8,7 +8,6 @@ use Modules\History\Search\StoreHttpLogSearch;
 class IndexTest extends _TestCase
 {
     use SearchFeatureTestTrait {
-        test_available_relations as private;
         test_show_with_deleted as private;
         test_show_only_deleted as private;
     }
@@ -19,7 +18,7 @@ class IndexTest extends _TestCase
     {
         $this->sendRequestWithFilters([
             'id' => 1,
-            'creator_id' => 2,
+            'creator_id' => 3,
             'company_id' => 1,
             'request_path' => 'product/create',
             'response_status' => 200,

@@ -10,7 +10,7 @@ return new class() extends Seeder
     {
         DB::table('product_specification')->insert([
             [
-                'creator_id' => 2,
+                'creator_id' => 3,
                 'company_id' => 1,
                 'name' => DatabaseSeederHelper::localized('Specification 1'),
                 'description' => DatabaseSeederHelper::localized('Description 1'),
@@ -18,7 +18,7 @@ return new class() extends Seeder
                 'updated_at' => date('Y-m-d H:i:s'),
             ],
             [
-                'creator_id' => 2,
+                'creator_id' => 3,
                 'company_id' => 1,
                 'name' => DatabaseSeederHelper::localized('Specification 2'),
                 'description' => DatabaseSeederHelper::localized('Description 2'),
