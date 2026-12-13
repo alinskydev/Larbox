@@ -1,11 +1,11 @@
 ---
 name: http-tests-rules
-description: Mandatory standards for all tests — API feature tests in http/<Area>/<Module>/Tests/<Entity>/ (PostmanTestCase), domain tests in modules/<Module>/Tests/<Entity>/ (DomainTestCase), unit tests in app/Testing/Unit/Tests/ — phpunit.xml suites and the CI workflow. Use when creating, editing or running any test.
+description: Mandatory standards for all tests — API feature tests in http/<Area>/<Module>/Tests/<Entity>/ (PostmanTestCase), domain tests in modules/<Module>/Tests/{<Layer>,Exceptions}/<Entity>/ (DomainTestCase), unit tests in app/Testing/Unit/Tests/ — phpunit.xml suites and the CI workflow. Use when creating, editing or running any test.
 ---
 
 # Tests
 
-Base classes in `app/Testing/` (`App\Testing\`), all with `CreatesApplicationTrait` (boots `bootstrap/app.php`): `Feature\PostmanTestCase` (API), `Domain\DomainTestCase` (services/helpers/models), `Unit\TestCase`. Canonical: `http/Company/Trade/Tests/Sale/`, `modules/Trade/Tests/Sale/`, `app/Testing/Unit/Tests/Rules/PhoneRuleTest.php`.
+Base classes in `app/Testing/` (`App\Testing\`), all with `CreatesApplicationTrait` (boots `bootstrap/app.php`): `Feature\PostmanTestCase` (API), `Domain\DomainTestCase` (services/helpers/models), `Unit\TestCase`. Canonical: `http/Company/Trade/Tests/Sale/`, `modules/Trade/Tests/Exceptions/Sale/`, `app/Testing/Unit/Tests/Rules/PhoneRuleTest.php`.
 
 ## Common
 - Real PostgreSQL DB from `.env` (no sqlite, no factories, no fakes); data = module seeders loaded by `larbox:migrate`. Seeded users: 1 = superadmin (`admin@local.host`), 2 = regular admin (not superadmin, role 1) responsible for company 2 (`regular_admin@local.host`), 3 = director of company 1 (`director_1@local.host`), 4 = director of child company 2 "Company 1-1" (`director_1_1@local.host`), 5 = employee of company 1 (`employee_1@local.host`); password `User_1234` (not superadmin).
@@ -36,15 +36,15 @@ Base classes in `app/Testing/` (`App\Testing\`), all with `CreatesApplicationTra
 - `ScenarioTestCase::processTestMethod($class, $method, $callback)` runs another test method without transactions (data persists) — multi-step scenarios only, currently unused.
 
 ## Domain tests
-- `modules/<Module>/Tests/<Entity>/<Action>Test.php`, namespace `Modules\<Module>\Tests\<Entity>`, local `_TestCase extends DomainTestCase` with `public int $userId` (`setUser()` in `setUp()`; omit for guest flows: `User/Tests/AuthCode`). Cover services, helpers, observers (`DailyLimitHelper::ensure()`, `SearchHelper::createdAtInterval()`, subscription limits); mirror the HTTP test of the same action when one exists.
+- `modules/<Module>/Tests/<Layer>/<Entity>/<Action>Test.php` under the layer folder of the tested class, namespace `Modules\<Module>\Tests\<Layer>\<Entity>` (`User/Tests/Observers/User/UpdateTest`); a class with any `error:` case lives in `modules/<Module>/Tests/Exceptions/<Entity>/` (namespace `Modules\<Module>\Tests\Exceptions\<Entity>`, own `_TestCase`), so an entity may have both folders (`User/Tests/Observers/User/UpdateTest`, `User/Tests/Exceptions/User/DeleteTest`). Each folder has a local `_TestCase extends DomainTestCase` with `public int $userId` (`setUser()` in `setUp()`; omit for guest flows: `User/Tests/Exceptions/AuthCode`). Cover services, helpers, observers (`DailyLimitHelper::ensure()`, `SearchHelper::createdAtInterval()`, subscription limits); mirror the HTTP test of the same action when one exists.
 - Implement `getValues(): array` — flat `['dotted.key' => value]` snapshot: `->get([cols])->pluck(fn($value) => (float)$value->quantity, fn($key) => "stock.batch_{$key->batch_id}...")->toArray()`, aggregates via relation queries (`$sale->products()->sum(...)`), enums `SaleStatusEnum::from(...)`. Action keys via `[...parent::getValues(), 'sales_count' => ...]`; `return [];` when nothing is tracked.
 - One `$this->assertChanges(callback: fn() => ..., expected: ['key' => [before, after]])` per test: every changed key listed, others must stay equal; no `expected` = nothing may change. Error: `error: SaleException::WRONG_PAYMENTS_AMOUNT` (a `BusinessException` constant) — callback changes are rolled back; other exceptions are rethrown.
 - Actions as helpers calling model/service API: shared `protected` in `_TestCase` (`createSale()` via `safelySave()`, `getSale()` via `findOrFail()`), specific `private` in the test (`returnProducts()`, `refund()`, `ensure()`).
 
 ## Unit tests
-- `app/Testing/Unit/Tests/<Group>/<Class>Test.php`, namespace `App\Testing\Unit\Tests\<Group>`, extends `App\Testing\Unit\TestCase`.
+- `app/Testing/Unit/Tests/<Group>/<Class>Test.php`, namespace `App\Testing\Unit\Tests\<Group>`, extends `App\Testing\Unit\TestCase`. Unit tests of module code live in the module under the layer folder of the tested class: `modules/<Module>/Tests/<Layer>/[<Entity>/]<Class>Test.php`, namespace `Modules\<Module>\Tests\<Layer>[\<Entity>]`, extend `App\Testing\Unit\TestCase` directly, run in the `Domain` suite (`User/Tests/Helpers/Role/RoleHelperTest`, `Company/Tests/Resources/CredentialResourceTest`).
 - Instantiate, call, assert, blank-line before assert (`$result = $rule->passes('phone', '...');` → `$this->assertTrue($result);`). Names `test_passed`, `test_failed_<reason>`, `test_<group>_passed_<case>`; groups marked `// Single`, `// Multiple`. User context: `setUser(3)`.
-- Many cases of one rule: one test with `#[DataProvider('<name>Cases')]` over `public static function <name>Cases(): array`, keyed by case description, one row per case (`Helpers/RoleHelperTest::accessCases()`: `canAccessRoute()` matrix, user routes set in-memory via `$user->allRoleRoutes`).
+- Many cases of one rule: one test with `#[DataProvider('<name>Cases')]` over `public static function <name>Cases(): array`, keyed by case description, one row per case (`User/Tests/Helpers/Role/RoleHelperTest::accessCases()`: `canAccessRoute()` matrix, user routes set in-memory via `$user->allRoleRoutes`).
 
 ## Template
 ```php
@@ -83,7 +83,7 @@ class CreateTest extends _TestCase
     }
 }
 
-namespace Modules\Trade\Tests\Sale;
+namespace Modules\Trade\Tests\Exceptions\Sale;
 
 class CreateTest extends _TestCase
 {

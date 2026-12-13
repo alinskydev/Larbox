@@ -40,7 +40,7 @@ Canonical: `modules/Trade/Services/Sale/SaleService.php`, `modules/Trade/Service
 
 ## Structure
 - Public entry methods first, private step methods after (`SaleService::returnProducts()`, `refundTransactions()`, `createTransactions()`); early returns (`if (!$transactions) return;`); named arguments for multi-param calls.
-- Domain tests: `modules/<Module>/Tests/<Entity>/<Action>Test.php` extending the folder `_TestCase` (`App\Testing\Domain\DomainTestCase`), e.g. `modules/Trade/Tests/Sale/ReturnTest.php`, see http-tests-rules.
+- Domain tests: `modules/<Module>/Tests/{<Layer>,Exceptions}/<Entity>/<Action>Test.php` extending the folder `_TestCase` (`App\Testing\Domain\DomainTestCase`), e.g. `modules/Trade/Tests/Exceptions/Sale/ReturnTest.php`, see http-tests-rules.
 
 ## Template
 ```php

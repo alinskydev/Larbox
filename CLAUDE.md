@@ -39,7 +39,7 @@ Guidance for AI coding agents working in this repository.
 
 ### Module (`modules/<Module>/`)
 
-Only the dirs it needs: `Database/Migrations/<table>.php`, `Database/Seeders/<table>.php`, `Database/<module>-relations.php` (FKs), `Models/`, `Builders/`, `Enums/`, `Exceptions/`, `Observers/`, `Search/`, `Resources/`, `Services/<Entity>/`, `Helpers/`, `Singletons/`, `Jobs/`, `Excel/`, `PDF/`, `Mail/`, `Telegram/`, `Middleware/`, `Requests/`, `Traits/`, `Tests/<Entity>/` (domain tests).
+Only the dirs it needs: `Database/Migrations/<table>.php`, `Database/Seeders/<table>.php`, `Database/<module>-relations.php` (FKs), `Models/`, `Builders/`, `Enums/`, `Exceptions/`, `Observers/`, `Search/`, `Resources/`, `Services/<Entity>/`, `Helpers/`, `Singletons/`, `Jobs/`, `Excel/`, `PDF/`, `Mail/`, `Telegram/`, `Middleware/`, `Requests/`, `Traits/`, `Tests/<Layer>/<Entity>/`, `Tests/Exceptions/<Entity>/` (tests).
 
 ### HTTP (`http/<Area>/<Module>/`)
 
@@ -73,8 +73,8 @@ vendor/bin/pint              # code style (pint.json)
 Three suites (`stopOnFailure`/`stopOnError`): `phpunit.xml.dist` (committed) runs all of them and is used by CI; local `phpunit.xml` (git-ignored) overrides it to run selected directories, toggled manually by commenting.
 
 - **Feature** (API): `http/<Area>/<Module>/Tests/<Entity>/<Action>Test.php`; methods `test_success`, `test_error___<case>`. Each folder has `_TestCase.php` extending `App\Testing\Feature\PostmanTestCase` with `$userId` (seeded: 1 = superadmin — hard-coded `id === 1` in `UserService::isSuperadmin()`, not a role; 2 = regular admin responsible for child company 1-1, 3 = director of company 1, 4 = director of child company 1-1, 5 = employee of company 1; omit for public) and `$requestUrl`; it may hold shared tests inherited by per-user subclasses. Each test is rolled back (`DatabaseTransactions` on `main` + `history`). The last request of each test is collected and saved to `storage/larbox/_postman.json` after the class; `protected bool $shouldExportToPostman = false` excludes the whole class.
-- **Domain**: `modules/<Module>/Tests/<Entity>/<Action>Test.php`, `_TestCase.php` extends `App\Testing\Domain\DomainTestCase` (`getValues()` + `assertChanges($callback, $expected, $error)`); checks state changes (e.g. stock balances) of services independent of HTTP.
-- **Unit**: `app/Testing/Unit/Tests/`, `App\Testing\Unit\TestCase` — no transactions, revert changes manually.
+- **Domain**: `modules/<Module>/Tests/<Layer>/<Entity>/<Action>Test.php` (classes with business-exception cases in `Tests/Exceptions/<Entity>/`), `_TestCase.php` extends `App\Testing\Domain\DomainTestCase` (`getValues()` + `assertChanges($callback, $expected, $error)`); checks state changes (e.g. stock balances) of services independent of HTTP.
+- **Unit**: `app/Testing/Unit/Tests/` (core), `modules/<Module>/Tests/<Layer>/` (module code), `App\Testing\Unit\TestCase` — no transactions, revert changes manually.
 - Real PostgreSQL DB from `.env` (no separate test DB, no sqlite) — `larbox:test` / `larbox:migrate` wipe it. `APP_ENV=testing`, `QUEUE_CONNECTION=sync`, `CACHE_STORE=array`, `MAIL_MAILER=array`, `APP_DEBUG=false` (tests rely on the JSON error mapping).
 - CI: `.github/workflows/tests.yml` runs `larbox:test` on push / PR to `main` (PHP 8.5, PostgreSQL 14 service with `pg_trgm` and separate history/telescope DBs, own `.env` with `APP_ENV=local`, `php artisan serve` for the emulators; both run as root because `FileHelper` chowns uploads to `www-data`).
 - `TESTING_SHOW_DETAILED_ERROR=true` prints the trace of a failed request and stops the run.
