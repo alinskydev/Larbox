@@ -14,7 +14,7 @@ class CreateTest extends _TestCase
 
     public function test_error___parent_company_is_not_allowed(): void
     {
-        $this->authAsUser(3);
+        $this->authAsUser(4);
 
         $this->sendRequest(
             method: 'POST',

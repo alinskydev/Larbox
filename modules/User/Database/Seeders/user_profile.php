@@ -28,6 +28,12 @@ return new class() extends Seeder
             ],
             [
                 'user_id' => 4,
+                'first_name' => null,
+                'last_name' => null,
+                'position' => null,
+            ],
+            [
+                'user_id' => 5,
                 'first_name' => 'First name 1',
                 'last_name' => 'Last name 1',
                 'position' => 'Position 1',

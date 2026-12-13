@@ -9,7 +9,7 @@ use Modules\Product\Models\Brand;
 
 class CheckLimitTest extends _TestCase
 {
-    public int $userId = 2;
+    public int $userId = 3;
 
     protected function getValues(): array
     {

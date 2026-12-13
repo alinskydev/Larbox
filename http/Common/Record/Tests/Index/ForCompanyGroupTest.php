@@ -4,7 +4,7 @@ namespace Http\Common\Record\Tests\Index;
 
 class ForCompanyGroupTest extends _TestCase
 {
-    public int $userId = 2;
+    public int $userId = 3;
 
     public function test_type___product(): void
     {

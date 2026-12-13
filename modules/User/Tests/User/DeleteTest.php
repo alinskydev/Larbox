@@ -9,9 +9,9 @@ class DeleteTest extends _TestCase
     public function test_success(): void
     {
         $this->assertChanges(
-            callback: fn() => $this->getUser(4)->safelyDelete(),
+            callback: fn() => $this->getUser(5)->safelyDelete(),
             expected: [
-                'users_count' => [4, 3],
+                'users_count' => [5, 4],
             ],
         );
     }
@@ -19,7 +19,7 @@ class DeleteTest extends _TestCase
     public function test_error___self_deletion(): void
     {
         $this->assertChanges(
-            callback: fn() => $this->getUser(2)->safelyDelete(),
+            callback: fn() => $this->getUser(3)->safelyDelete(),
             error: UserException::SELF_DELETION,
         );
     }

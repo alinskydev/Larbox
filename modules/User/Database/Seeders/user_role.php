@@ -46,7 +46,7 @@ return new class() extends Seeder
                 'updated_at' => date('Y-m-d H:i:s'),
             ],
             [
-                'creator_id' => 2,
+                'creator_id' => 3,
                 'company_id' => 1,
                 'type' => UserTypeEnum::COMPANY_EMPLOYEE->value,
                 'name' => 'Employee 1',
@@ -59,7 +59,7 @@ return new class() extends Seeder
                 'updated_at' => date('Y-m-d H:i:s'),
             ],
             [
-                'creator_id' => 3,
+                'creator_id' => 4,
                 'company_id' => 1,
                 'type' => UserTypeEnum::COMPANY_EMPLOYEE->value,
                 'name' => 'Employee 2',

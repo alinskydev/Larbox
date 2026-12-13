@@ -10,7 +10,7 @@ return new class() extends Seeder
     {
         DB::table('trade_sale')->insert([
             [
-                'creator_id' => 2,
+                'creator_id' => 3,
                 'company_id' => 1,
                 'stock_id' => 1,
                 'status' => SaleStatusEnum::COMPLETED->value,
@@ -18,7 +18,7 @@ return new class() extends Seeder
                 'updated_at' => date('Y-m-d H:i:s'),
             ],
             [
-                'creator_id' => 2,
+                'creator_id' => 3,
                 'company_id' => 1,
                 'stock_id' => 1,
                 'status' => SaleStatusEnum::PARTIALLY_CANCELLED->value,

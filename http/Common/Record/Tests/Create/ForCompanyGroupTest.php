@@ -7,7 +7,7 @@ use Modules\Product\Models\Option;
 
 class ForCompanyGroupTest extends _TestCase
 {
-    public int $userId = 2;
+    public int $userId = 3;
 
     public function test_type___product_brand(): void
     {

@@ -18,7 +18,7 @@ class IndexTest extends _TestCase
     {
         $this->sendRequestWithFilters([
             'id' => 1,
-            'creator_id' => 2,
+            'creator_id' => 3,
             'company_id' => 1,
             'request_path' => 'product/create',
             'response_status' => 200,

@@ -47,7 +47,7 @@ return new class() extends Seeder
             ],
             [
                 'parent_id' => null,
-                'creator_id' => 2,
+                'creator_id' => 3,
                 'company_id' => 1,
                 'category_id' => 5,
                 'brand_id' => 1,

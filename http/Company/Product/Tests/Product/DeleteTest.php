@@ -26,7 +26,7 @@ class DeleteTest extends _TestCase
 
     public function test_error___employee_has_no_access(): void
     {
-        $this->authAsUser(4);
+        $this->authAsUser(5);
 
         $this->sendRequest(
             method: 'DELETE',

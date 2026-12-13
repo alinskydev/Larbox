@@ -7,7 +7,7 @@ use Modules\User\Models\User;
 
 class _TestCase extends DomainTestCase
 {
-    public int $userId = 2;
+    public int $userId = 3;
 
     protected function getValues(): array
     {

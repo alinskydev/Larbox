@@ -44,7 +44,7 @@ class ExistsWithOldRuleTest extends TestCase
 
     public function test_multiple_passed_new(): void
     {
-        setUser(2);
+        setUser(3);
 
         $rule = new ExistsWithOldRule(new Product(), Option::query());
         $result = $rule->passes('options', [1, 2]);
@@ -54,7 +54,7 @@ class ExistsWithOldRuleTest extends TestCase
 
     public function test_multiple_failed(): void
     {
-        setUser(2);
+        setUser(3);
 
         $rule = new ExistsWithOldRule(new Product(), Option::query());
         $result = $rule->passes('options', [1, 11]);

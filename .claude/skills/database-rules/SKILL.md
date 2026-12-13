@@ -42,7 +42,7 @@ Files: `modules/<Module>/Database/Migrations/<table>.php`, `modules/<Module>/Dat
 
 ## Seeders
 - `return new class() extends Seeder` with `public function run()`; one `DB::table('<table>')->insert([...])` of literal rows. No models (observers must not fire), factories or Faker.
-- Never set `id`; rows are referenced by hard-coded ids (users: 1 superadmin, 2 director of company 1, 3 director of company 2 "Company 1-1", 4 employee of company 1) — append rows, never reorder.
+- Never set `id`; rows are referenced by hard-coded ids (users: 1 superadmin, 2 regular admin responsible for company 2, 3 director of company 1, 4 director of company 2 "Company 1-1", 5 employee of company 1) — append rows, never reorder.
 - Values: `date('Y-m-d H:i:s')`, `json_encode([...])`, `XEnum::CASE->value`, `Hash::make(...)`, `Crypt::encryptString(json_encode(...))` for `encrypted:array`, files `'test_data/images/1.png'`, localized `DatabaseSeederHelper::localized('Category 1')`, slugs `DatabaseSeederHelper::slug('Brand 1')` (`false` drops the locale suffix in both).
 - Nested-set rows set `lft`/`rgt`/`parent_id` explicitly, starting with the holding root (`product_category.php`). Columns with DB defaults may be omitted (`*_thumbs`, `is_excel_import_running`).
 - Group rows with `// Purchase 1 (pending)` comments framed by blank lines; private helpers and enum/config-driven rows are fine (`company_subscription.php` → `recordLimits()`, `system_language.php`).
