@@ -40,7 +40,7 @@ Canonical: `app/Helpers/StringHelper.php`, `modules/System/Helpers/DailyLimitHel
 - `modules/<Module>/Singletons/<Entity>Singleton.php` extends `Singleton`: `protected static self $instance;`, public typed data props, `init()` fills them once inside `if (!isset(static::$instance))` (`LanguageSingleton`, `SettingSingleton`).
 - Data is cached as arrays: `Cache::remember('<module>_<plural>', 86400, fn)` (`system_languages`, `system_settings`).
 - Invalidate with `Cache::forget('<key>')` where the data changes (`LanguageObserver::saved()`, `http/Admin/System/Controllers/SettingController.php`) and in `DeployCommand::handle()`.
-- `singletons()` memoizes in a function `static $items`, so a forgotten cache key takes effect on the next request/job, not in the current process.
+- `singletons()` memoizes in a function `static $items`, so a forgotten cache key takes effect on the next request (a `queue:work` worker keeps the old data until restart), not in the current process.
 - Expose only through `singletons()` (`app/Utils/singletons.php`): `$items-><module>-><name> = <Entity>Singleton::init();` and extend the `@return object{...}` shape. Access: `singletons()->system->languages->all|active|main`, `singletons()->system->settings->items`.
 - Keyed values via `__get(string $name)` over `$items` plus a class `@property` PHPDoc per key (`SettingSingleton`).
 - No side effects (locale is set in `LocaleMiddleware`), no business methods.

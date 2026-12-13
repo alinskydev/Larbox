@@ -37,7 +37,7 @@ Canonical: `modules/Trade/Search/SaleSearch.php` (plain), `modules/Product/Searc
 - `show()`: opt-in computed columns via `?show[]=<key>`: `if (in_array('<key>', $params))` → `withCount(['<rel>' => function ($query) { $query->withoutTrashed(); }])` (`BrandSearch` `products_count`), `withAggregate('<rel> as <alias>', DB::raw('coalesce(sum(<table>.<col>), 0)'))` (`StockSearch` `product_quantity`, `ProductSearch` `stock_quantity`), or `addSelect(['<alias>' => <subquery>])` (`CategorySearch` `products_count`). Built-in `with_deleted` / `only_deleted` are handled by the parent (soft-delete models only, otherwise ignored).
 - `with()`: relations the resource always needs (`CategorySearch`: `ancestors` for `CategoryResource`).
 - Custom builder: class PHPDoc `@property <Model>Builder $query` (`UserSearch`); the base declares `@property EloquentBuilder $query`.
-- `public const` read by other layers is allowed (`StoreHttpLogSearch::REQUEST_PATHS`, used by `StoreHttpLogResource`).
+- `public const` read by other layers is allowed (`StoreHttpLogSearch::REQUEST_PATHS`, used by `StoreHttpLogResource` and Admin `DictionaryController`).
 
 ## Controller extras
 - Totals: override `index()`: `$response = parent::index(); $data = $response->getData(true); $data['summary'] = $this->search->query->cloneForSummary()->...->getQuery()->first(); return $response->setData($data);` (`http/Company/Stock/Controllers/StockController.php`, `http/Company/Product/Controllers/ProductController.php`). `cloneForSummary()` drops orders / limit / offset.

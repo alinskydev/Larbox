@@ -1,6 +1,6 @@
 ---
 name: jobs-rules
-description: Mandatory standards for queued jobs in app/Jobs, modules/*/Jobs, integrations/*/Jobs and feature jobs (app/Mail, app/Excel), queue names, queue config and _bats queue workers. Use when creating or editing a job, dispatching one, or adding a queue.
+description: Mandatory standards for queued jobs in app/Jobs, modules/*/Jobs, integrations/*/Jobs and feature jobs (app/Mail, app/Excel, app/Integration), queue names, queue config and _bats queue workers. Use when creating or editing a job, dispatching one, or adding a queue.
 ---
 
 # Jobs Rules

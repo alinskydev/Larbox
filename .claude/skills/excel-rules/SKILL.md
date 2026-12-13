@@ -31,8 +31,8 @@ Canonical (the only implementation): `modules/Product/Excel/Export/`, `http/Comp
 - Writers work outside HTTP: `$writer = new <Entity>ExcelExportWriter($rows); $writer->process(); $writer->spreadsheet->save($path);` (`ProductMailingTelegramTemplate::process()`).
 
 ## Import rules
-- Request: `<Entity>ExcelImportProcessRequest extends App\Excel\Import\ExcelImportFormRequest` in `http/<Area>/<Module>/Requests/<Entity>/`. Declare `protected array $excelColumns = [...]` (DB fields in file column order). `nonLocalizedRules()` returns only `'file' => ['required', ...ValidationFileRulesHelper::excel()]`.
-- All parsing goes in `additionalValidation()`, starting with `$isCorrectExcel = $this->checkAndPrepareExcel(lastColumn: 'E', rowLimit: 10000); if (!$isCorrectExcel) return;`:
+- Request: `<Entity>ExcelImportProcessRequest extends App\Excel\Import\ExcelImportFormRequest` in `http/<Area>/<Module>/Requests/<Entity>/`. Declare `protected array $excelColumns = [...]` (DB fields in file column order; a localized field is one `<field>_<locale>` column per locale, merged into `$record['<field>']` after the row check, empty cells keep the old value). `nonLocalizedRules()` returns only `'file' => ['required', ...ValidationFileRulesHelper::excel()]`.
+- All parsing goes in `additionalValidation()`, starting with `$isCorrectExcel = $this->checkAndPrepareExcel(lastColumn: 'G', rowLimit: 10000); if (!$isCorrectExcel) return;`:
   - It checks the uncompressed zip size (100 MB), the row limit and the last column letter.
   - It fills `$this->fileContent` (tags escaped, header row 0 removed, so keys start at 1), `$this->excelSheetInfo` and `$this->excelColumnIndexes`.
 - File-level errors: `$this->validator->errors()->add('file', __('...'))` + `return`. Duplicates: `array_diff_assoc($values, array_unique($values))`.
@@ -49,7 +49,7 @@ Canonical (the only implementation): `modules/Product/Excel/Export/`, `http/Comp
 - `ExcelImportJob` (queue `excel`): loads existing ids `withTrashed()`, `safelySave()` per record (update by `id`, trashed not restored; create when `id` is null). Per-record errors → `EXCEL_IMPORT_FAILED` `params.records` (`label => message`); a whole-job error → `fail()` + `EXCEL_IMPORT_FAILED` `params.message`. In `finally`, on `isLast` it clears the lock and sends `EXCEL_IMPORT_COMPLETED`.
 - Lock is per user: `user.is_excel_import_running`. The request constructor throws `\Exception('У вас есть активный процесс по импорту')` when set, `passedValidation()` sets it (and fails on empty `fileContent`), the last job clears it. Don't touch it elsewhere.
 - Routes: inside the entity prefix, before `Route::apiResource('', ...)`: `Route::prefix('excel-import')` with `get('example')->name('example')` and `post('process')->name('process')`.
-- Example file: row 1 holds field keys, ` *` marks required (`name *`). `downloadExample()` translates the first word via `__('fields.<key>')` and streams `<uuid>.xlsx`.
+- Example file: row 1 holds field keys, ` *` marks required (`name *`), localized columns are `<field> (<locale>)`. `downloadExample()` translates the first word via `__('fields.<key>')` and streams `<uuid>.xlsx`.
 - Tests: `Tests/<Entity>/ExcelImport/{_TestCase,ExampleTest,ProcessTest}.php`, upload via `UploadedFile::fake()->createWithContent('example.xlsx', file_get_contents(base_path('<example>')))`. Export: `IndexTest::test_format_excel` (`format`, `excel_columns`); PDF: `ShowTest::test_format_pdf`.
 
 ## PDF rules

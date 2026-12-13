@@ -17,7 +17,7 @@ Canonical: `app/Console/Commands/App/ProcessDBDailyCommand.php`, `app/Console/Co
 ## Rules
 - Signature `<group>:<snake_case_action>` matching the folder (`app:process_db_daily`, `examples:send_company_products_by_telegram`); class `<Action>Command` (`ProcessDBDailyCommand`, `RemoveIdleDBConnectionsCommand`).
 - Properties `protected $signature = '...';` and `protected $description = '...';` (untyped, English). No arguments/options are used in the codebase.
-- `public function handle(): void`; `int` only to return an exit code (`TestCommand` returns the `test` exit code, `DeployCommand` returns `self::SUCCESS` / `self::FAILURE`). Split steps into private methods (`ProcessDBDailyCommand::processDB()/removeFromFS()`, `DeployCommand::runDeployScripts()/sendMessageToTelegram()`).
+- `public function handle(): void`; `int` only to return an exit code (`TestCommand` returns the `test` exit code, `DeployCommand` returns `self::SUCCESS` / `self::FAILURE`). Split steps into private methods (`ProcessDBDailyCommand::processDB()/processFS()`, `DeployCommand::runDeployScripts()/sendMessageToTelegram()`).
 - Output via `$this->info('Successfully done')` at the end of Larbox commands, `$this->error(...)` for refusals, `$this->alert(...)` for stage headers (`MigrateCommand`), `$this->ask(...)` for input (`ExportPostmanCollectionCommand`).
 - Commands run without a user (`$autoFilters` skipped, dispatched jobs get `userId = null`): call `setUser(<id>)` first when code relies on `user()` (`CollectTranslationsCommand` uses `setUser(1)`).
 - Heavy or long DB work is dispatched as jobs, not run inline: an array of chains keyed by table, each `Bus::chain($jobs)->dispatch()` on queue `maintenance` (see `jobs-rules`).
@@ -26,7 +26,7 @@ Canonical: `app/Console/Commands/App/ProcessDBDailyCommand.php`, `app/Console/Co
 ## Scheduler (routes/console.php)
 - Format: `Schedule::command('<signature>')->cron('<expr>')->runInBackground()->withoutOverlapping()->onOneServer();`
 - Current: `app:process_db_daily` at `1 0 * * *`, `app:remove_idle_db_connections` at `1 * * * *`, `telescope:prune --hours=48` `->daily()->withoutOverlapping()->onOneServer()` inside `if (App::environment('local'))`.
-- `app:process_db_daily`: per-table chains of `RemoveOldDataJob` / `ProcessDBJob` (`vacuum`, `reindex index concurrently <table>_pkey`) — `audit_error_log` (1 day), `audit_record_action` (1 month), `job_failed` (7 days), `system_daily_limit` (`delete` + `vacuum`, never `truncate`: its `ACCESS EXCLUSIVE` lock queues every create behind open transactions), `user_access_token` (expired), `user_notification` (`EXCEL_EXPORT_COMPLETED` at once, others after 1 month), `history_store` on `history` (1 month); then deletes `storage/larbox/_tmp` files older than 1 day.
+- `app:process_db_daily`: per-table chains of `RemoveOldDataJob` / `ProcessDBJob` (`vacuum`, `reindex index concurrently <table>_pkey`) — `audit_error_log` (1 day), `audit_record_action` (1 month), `job_failed` (7 days), `system_daily_limit` (`delete` + `vacuum`, never `truncate`: its `ACCESS EXCLUSIVE` lock queues every create behind open transactions), `user_access_token` (expired), `user_auth_code` (1 day), `user_notification` (`EXCEL_EXPORT_COMPLETED` at once, others after 1 month), `history_store` on `history` (1 month); then deletes `storage/larbox/_tmp` files older than 1 day.
 - `app:remove_idle_db_connections`: `pg_terminate_backend` for `idle` connections (`state = 'idle'` only) with empty `application_name`, `state_change` older than 10 min, on the `main`, `history`, `telescope` databases.
 
 ## Local-only commands (routes/console.php)
@@ -36,7 +36,7 @@ Canonical: `app/Console/Commands/App/ProcessDBDailyCommand.php`, `app/Console/Co
 ## Larbox commands
 - `larbox:migrate`: flushes `Cache::tags(['db_schema'])`; registers the file-local `DBProjectStructureServiceProvider` and runs `migrate:fresh` (`database/migrations` + `modules/*/Database/Migrations/*.php`); `(require $file)->run()` for `modules/*/Database/Seeders/*.php`; registers `DBProjectRelationsServiceProvider` and runs `migrate` over `modules/*/Database/*.php` (relations).
 - `larbox:test`: `optimize:clear` → `larbox:migrate` → `test` (streamed), returns the test exit code.
-- `larbox:export_postman_collection`: asks a name, deletes `storage/larbox/_postman.json`, runs `larbox:test` (continues on exit code 0/1), builds `storage/larbox/<slug>_<Y_m_d__H_i_s>_collection.json` (Postman v2.1, `{{host}}` variable).
+- `larbox:export_postman_collection`: sets env `LARBOX_EXPORT_POSTMAN` (only then `PostmanTestCase` collects requests), asks a name, deletes `storage/larbox/_postman.json`, runs `larbox:test` (continues on exit code 0/1), builds `storage/larbox/<slug>_<Y_m_d__H_i_s>_collection.json` (Postman v2.1, `{{host}}` variable).
 - `larbox:collect_translations`: collects `__('...')` / `__("...")` strings from `app`, `http`, `integrations`, `modules` into `lang/<lang>.json` (skips `fields.`, `validation.`, `user_notifications.` keys) and `attributes()` of `*Request` classes in `http` into `lang/<lang>/fields.php`; languages from `config('larbox.languages')`; existing translations are kept.
 
 ## One-time deploy scripts
