@@ -83,10 +83,30 @@ class ReturnTest extends _TestCase
         );
     }
 
+    public function test_error___refund_amount_exceeds___after_refund(): void
+    {
+        $this->refund(amount: 1400);
+
+        $this->assertChanges(
+            callback: fn() => $this->refund(amount: 1500),
+            error: SaleException::REFUND_AMOUNT_EXCEEDS,
+        );
+    }
+
     public function test_error___return_quantity_exceeds(): void
     {
         $this->assertChanges(
             callback: fn() => $this->returnProducts(quantity: 2),
+            error: SaleException::RETURN_QUANTITY_EXCEEDS,
+        );
+    }
+
+    public function test_error___return_quantity_exceeds___after_return(): void
+    {
+        $this->returnProducts(quantity: 1);
+
+        $this->assertChanges(
+            callback: fn() => $this->returnProducts(quantity: 1),
             error: SaleException::RETURN_QUANTITY_EXCEEDS,
         );
     }
