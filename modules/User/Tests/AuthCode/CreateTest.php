@@ -17,6 +17,16 @@ class CreateTest extends _TestCase
         );
     }
 
+    public function test_success___unknown_user(): void
+    {
+        $this->assertChanges(
+            callback: fn() => $this->createAuthCode('unknown@local.host'),
+            expected: [
+                'auth_codes_count' => [0, 1],
+            ],
+        );
+    }
+
     public function test_error___resend_not_available(): void
     {
         (new AuthCode())->safelySave(['username' => 'director_1@local.host']);
@@ -27,8 +37,18 @@ class CreateTest extends _TestCase
         );
     }
 
-    private function createAuthCode(): void
+    public function test_error___resend_not_available___unknown_user(): void
     {
-        (new AuthCode())->getService()->create('director_1@local.host');
+        (new AuthCode())->safelySave(['username' => 'unknown@local.host']);
+
+        $this->assertChanges(
+            callback: fn() => $this->createAuthCode('unknown@local.host'),
+            error: AuthCodeException::RESEND_NOT_AVAILABLE,
+        );
+    }
+
+    private function createAuthCode(string $username = 'director_1@local.host'): void
+    {
+        (new AuthCode())->getService()->create($username);
     }
 }

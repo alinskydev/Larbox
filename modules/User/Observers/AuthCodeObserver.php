@@ -6,6 +6,7 @@ use App\Mail\MailHelper;
 use Illuminate\Support\Str;
 use Modules\User\Mail\AuthCodeMail;
 use Modules\User\Models\AuthCode;
+use Modules\User\Models\User;
 
 class AuthCodeObserver
 {
@@ -17,6 +18,8 @@ class AuthCodeObserver
 
     public function created(AuthCode $model): void
     {
+        if (!User::query()->where('username', $model->username)->exists()) return;
+
         MailHelper::send(
             mail: new AuthCodeMail($model->code),
             to: $model->username,

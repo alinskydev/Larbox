@@ -35,7 +35,7 @@ class CompleteRequest extends FormRequest
             ->where('created_at', '>', now()->subMinutes(AuthCode::TTL_MINUTES)->format('Y-m-d H:i:s'))
             ->first();
 
-        if (!$user || !$authCode) {
+        if (!$authCode) {
             $this->validator->errors()->add('username', __('validation.exists', [
                 'attribute' => __('fields.username'),
             ]));
@@ -43,7 +43,7 @@ class CompleteRequest extends FormRequest
             return;
         }
 
-        if (!$authCode->getService()->verifyCode($this->code)) {
+        if (!$authCode->getService()->verifyCode($this->code) || !$user) {
             $this->validator->errors()->add('code', __('Неправильный код, осталось попыток: :attempts_left', [
                 'attempts_left' => $authCode->attempts_left,
             ]));

@@ -20,7 +20,7 @@ class ProcessDBDailyCommand extends Command
     public function handle(): void
     {
         $this->processDB();
-        $this->removeFromFS();
+        $this->processFS();
     }
 
     private function processDB(): void
@@ -59,6 +59,10 @@ class ProcessDBDailyCommand extends Command
                     }),
                 ),
             ],
+            'user_auth_code' => [
+                new RemoveOldDataJob(conn: 'main', table: 'user_auth_code', period: '-1 days'),
+                new ProcessDBJob(conn: 'main', command: 'vacuum user_auth_code'),
+            ],
             'user_notification' => [
                 new RemoveOldDataJob(
                     conn: 'main',
@@ -86,7 +90,7 @@ class ProcessDBDailyCommand extends Command
         }
     }
 
-    private function removeFromFS(): void
+    private function processFS(): void
     {
         $paths = [
             storage_path('larbox/_tmp'),

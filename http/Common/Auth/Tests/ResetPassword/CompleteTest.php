@@ -23,4 +23,23 @@ class CompleteTest extends _TestCase
             ],
         );
     }
+
+    public function test_error___unknown_user(): void
+    {
+        $username = 'unknown@local.host';
+
+        (new AuthCode())->safelySave(['username' => $username]);
+
+        $this->sendRequest(
+            method: 'POST',
+            path: 'complete',
+            body: [
+                'username' => $username,
+                'code' => '123456',
+                'password' => 'User_1234',
+                'password_confirmation' => 'User_1234',
+            ],
+            assertStatus: 422,
+        );
+    }
 }
