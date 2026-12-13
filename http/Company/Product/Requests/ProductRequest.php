@@ -88,10 +88,10 @@ class ProductRequest extends ResourceFormRequest
                     isFieldLocalized: false,
                 ),
             ],
-            'image_list' => 'array|max:5',
             ...$this->deletableFileFieldsMultipleValidation(
                 field: 'image_list',
                 rules: ValidationFileRulesHelper::image(),
+                max: 5,
             ),
 
             'options' => [

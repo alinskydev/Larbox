@@ -36,14 +36,17 @@ trait DeletableFileFieldsTrait
     protected function deletableFileFieldsMultipleValidation(
         string $field,
         array $rules,
+        int $max,
         bool $areKeysRequired = true,
     ): array {
         $this->deletableFileFields['multiple'][] = $field;
 
         return [
             $field => [
+                'bail',
                 'array',
                 in_array('required', $rules) ? 'required' : null,
+                fn($attribute, $value, $fail) => $this->validateDeletableFilesCount($field, $max, $value, $fail),
             ],
             "$field.*" => $rules,
             "{$field}_old_keys" => [
@@ -52,6 +55,23 @@ trait DeletableFileFieldsTrait
                 'json',
             ],
         ];
+    }
+
+    private function validateDeletableFilesCount(string $field, int $max, array $newFiles, \Closure $fail): void
+    {
+        $oldKeys = $this->input("{$field}_old_keys");
+        $oldKeys = is_string($oldKeys) ? json_decode($oldKeys, true) : [];
+
+        $oldFiles = $this->model->getRawOriginal($field, '[]');
+        $oldFiles = json_decode($oldFiles, true);
+        $oldFiles = Arr::only($oldFiles, $oldKeys);
+
+        if (count($oldFiles) + count($newFiles) > $max) {
+            $fail(__('validation.max.array', [
+                'attribute' => __("fields.$field"),
+                'max' => $max,
+            ]));
+        }
     }
 
     protected function processDeletableFileFields(): void

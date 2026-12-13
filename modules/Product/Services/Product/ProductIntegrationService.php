@@ -16,6 +16,8 @@ class ProductIntegrationService extends ModelService
     {
         (new StoreProductService())->ensureDailyLimit();
 
+        $brandName = $this->model->brand()->value('name');
+
         dispatch(new IntegrationJob(
             service: StoreProductService::class,
             method: 'create',
@@ -26,7 +28,10 @@ class ProductIntegrationService extends ModelService
                 ],
             ],
             additionalData: [
-                'brand_id' => $this->model->brand_id,
+                'brand' => [
+                    'id' => $this->model->brand_id,
+                    'name' => $brandName,
+                ],
             ],
         ));
     }
