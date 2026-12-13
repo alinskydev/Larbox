@@ -22,7 +22,7 @@ return new class() extends Seeder
             ],
             [
                 'name' => 'project_name',
-                'value' => 'Larbox 2',
+                'value' => 'Larbox',
             ],
         ]);
     }

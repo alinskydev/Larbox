@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository.
 
 ## Project overview
 
-**Larbox 2** (`larbox-2.loc`) — API-only Laravel 13 backend built on the **Larbox** starter kit. Modular, multi-tenant (company-scoped) REST API: soft deletes, audit/history, role permissions, trade (purchases, sales, stock), Excel import/export, PDF, mail, Telegram, external integrations, PostgreSQL tuned for high load. `resources/` is empty (only an empty `views/`).
+**Larbox** (`larbox-2.loc`) — API-only Laravel 13 starter kit for multi-tenant B2B SaaS. Modular, multi-tenant (company-scoped) REST API: soft deletes, audit/history, role permissions, trade (purchases, sales, stock), Excel import/export, PDF, mail, Telegram, external integrations, PostgreSQL tuned for high load. `resources/` is empty (only an empty `views/`).
 
 - PHP `^8.3`, Laravel `^13.7`, PostgreSQL only (`app/Database/*`, registered by `App\Providers\DatabaseServiceProvider`)
 - `App\Base\Application` binds custom `App\Routing\Router` / `ResourceRegistrar`: `apiResource` = index, show (`{id}`), create, update / delete (`{model}`), restore (`DELETE {id}/restore`); `deleteMultiple` / `restoreMultiple` exist but are off by default
