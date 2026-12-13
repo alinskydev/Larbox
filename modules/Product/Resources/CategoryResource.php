@@ -12,7 +12,8 @@ class CategoryResource extends NestedSetResource
             'full_localized_name' => $this->whenLoaded(
                 'ancestors',
                 fn() => $this->ancestorsPath('localized_name', ' | '),
-            ) ?: $this->localized_name,
+                $this->localized_name,
+            ),
         ]);
     }
 }

@@ -22,7 +22,7 @@ Canonical: `http/Company/Trade/Controllers/PurchaseController.php`, `http/Compan
 - `{model}` binding: one global `Route::bind('model')` in `AppServiceProvider::boot` calls `ResourceController::resolveRouteModel($value)` = `$model->query()` + `Filter::process()` (when set) + `firstOrFail()`; other controllers get the raw value and implicit binding. Record actions type-hint the concrete model (`complete(Purchase $model)`, `authAs(User $model)`); foreign records are unreachable. The bound model has no Search `with[]`.
 - `Model::preventLazyLoading()` is on in `local`/`testing`: custom queries eager-load what the Resource/accessors touch (`->with([...])` in `Common/Record/Controllers/IndexController.php`), single models use `loadMissing([...])` (`ProfileController::index`); call `$model->unsetRelations()` before returning a saved model (`ResourceController::create/update`, `CreateController`).
 - Actions with input type-hint a concrete request (`addProducts(PurchaseAddProductsRequest $request)`), read `$request->validatedData[...]` into variables, then delegate domain work to the model service: `$request->model->getService()->addProducts($products)` (`PurchaseController`, `SaleController::return`) or `$request->model->safelySave($request->validatedData)` (`Admin/Company/Controllers/CompanyController::updateCredential`).
-- Status switches: `$model->safelySave(['status' => XStatusEnum::Y->value])` (`PurchaseController::complete`). One validated field: `ControllerModelHelper::setValues(model:, values:, rules:, condition:, conditionErrorMessage:)` (`BrandController::setName`); same helper has `toggleValue()`, `delete()`, `checkCondition()` (failed condition → `\Exception` → 400).
+- Status switches: `ControllerModelHelper::setValues(model: $model, values: ['status' => XStatusEnum::Y->value], rules: ['status' => 'required'], condition: ['status' => Rule::in([XStatusEnum::PENDING->value])])` (`PurchaseController::complete`, `cancel`). One validated field: `ControllerModelHelper::setValues(model:, values:, rules:, condition:, conditionErrorMessage:)` (`BrandController::setName`); same helper has `toggleValue()`, `delete()`, `checkCondition()` (failed condition → `\Exception` → 400).
 - Persist only via `safelySave()` / `safelyDelete()` / `safelyRestore()` / `safelyDBProcess()`; locks via `DatabaseTransactionHelper::lock()` inside `safelyDBProcess()` (`NestedSetController::move`). Bulk updates on the filtered query use `->getQuery()->update([...])` (Common `NotificationController`); service-row cleanup by query `->delete()` (Admin `CompanyController::resetDailyLimit`).
 - Heavy work → `dispatch(new XJob(...))` + `$this->successResponse()` (Admin `NotificationController::create`, `ProductControllerExcelImportTrait::excelImportProcess`).
 - Totals on `index`: `$response = parent::index(); $data = $response->getData(true); $data['summary'] = $this->search->query->cloneForSummary()->select(...)->getQuery()->first(); return $response->setData($data);` (`StockController::index`, Product `ProductController::index`).
@@ -34,7 +34,7 @@ Canonical: `http/Company/Trade/Controllers/PurchaseController.php`, `http/Compan
 - Single-endpoint handlers are invokable `Controller`s with `__invoke()` and `private` helpers (`Admin/History/Controllers/DictionaryController.php`, `Common/System/Controllers/SystemController.php`).
 - Non-CRUD endpoints (auth, profile, settings) extend `Controller` and type-hint concrete requests; current user via `user()` (`Admin/System/Controllers/SettingController.php`, `Common/Auth/Controllers/ResetPasswordController.php`).
 - `common/record/{type}` dropdowns: add a `match ($type)` arm with `RecordIndexParamsDTO(query:, field:, additionalFields:, isAccessible:)` / `RecordCreateParamsDTO(model:, nonLocalizedRules:, localizedRules:, isAccessible:)`, `default => throw new NotFoundHttpException()`; there is no Filter there, scope the query with `filterBy*()` yourself. Non-paginated types branch before the `match` into a `private` method (`product_category_tree` → `productCategoryTree()` in `IndexController`).
-- Areas: **Admin** — back-office, scoping by administered companies; **Company** — tenant endpoints, every resource controller has a Filter; **Common** — auth, profile, notifications, record lists, plain or invokable controllers; **Emulator** — fakes of Storage/Store/Telegram APIs: plain `Controller`, hardcoded responses, no DB, method names mirror the external API (`Emulator/Telegram/Controllers/TelegramController::sendMessage`, `Emulator/Store/Controllers/ProductController::update(int $id)`).
+- Areas: **Admin** — back-office, scoping by administered companies; **Company** — tenant endpoints, every resource controller has a Filter; **Common** — auth, profile, notifications (`ResourceController`), record lists, plain or invokable controllers; **Emulator** — fakes of Storage/Store/Telegram APIs: plain `Controller`, hardcoded responses, no DB, method names mirror the external API (`Emulator/Telegram/Controllers/TelegramController::sendMessage`, `Emulator/Store/Controllers/ProductController::update(int $id)`).
 
 ## Template
 ```php
@@ -43,10 +43,12 @@ Canonical: `http/Company/Trade/Controllers/PurchaseController.php`, `http/Compan
 namespace Http\<Area>\<Module>\Controllers;
 
 use App\Controllers\ResourceController;
+use App\Helpers\Controller\ControllerModelHelper;
 use Http\<Area>\<Module>\Filters\<Entity>Filter;
 use Http\<Area>\<Module>\Requests\<Entity>\<Entity><Action>Request;
 use Http\<Area>\<Module>\Requests\<Entity>Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Validation\Rule;
 use Modules\<Module>\Enums\<Entity>StatusEnum;
 use Modules\<Module>\Models\<Entity>;
 use Modules\<Module>\Search\<Entity>Search;
@@ -73,7 +75,13 @@ class <Entity>Controller extends ResourceController
 
     public function complete(<Entity> $model): JsonResponse
     {
-        $model->safelySave(['status' => <Entity>StatusEnum::COMPLETED->value]);
+        ControllerModelHelper::setValues(
+            model: $model,
+            values: ['status' => <Entity>StatusEnum::COMPLETED->value],
+            rules: ['status' => 'required'],
+            condition: ['status' => Rule::in([<Entity>StatusEnum::PENDING->value])],
+        );
+
         return $this->successResponse();
     }
 }

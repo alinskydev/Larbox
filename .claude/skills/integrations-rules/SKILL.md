@@ -1,6 +1,6 @@
 ---
 name: integrations-rules
-description: Mandatory standards for external integrations, covering App\Integration (IntegrationService, IntegrationException, DTOs), integrations/Store/Services, modules/Integration (tokens), modules/History request logs, external file storage (config/integrations.php, App\Casts\ExternalStorage, FormRequest uploads) and the fake APIs in http/Emulator/* (Storage, Store, Telegram). Use when creating or editing an integration service, an emulator endpoint or test, or code that talks to Storage/Store.
+description: Mandatory standards for external integrations, covering App\Integration (IntegrationService, IntegrationException, IntegrationJob, DTOs), integrations/Store/Services, modules/Integration (tokens), modules/History request logs, external file storage (config/integrations.php, App\Casts\ExternalStorage, FormRequest uploads) and the fake APIs in http/Emulator/* (Storage, Store, Telegram). Use when creating or editing an integration service, an emulator endpoint or test, or code that talks to Storage/Store.
 ---
 
 # Integrations Rules
@@ -31,7 +31,7 @@ Canonical: `integrations/Store/Services/StoreBaseService.php`, `integrations/Sto
   - Returns `additional['response_callback']($response)` or `ensureSuccessful($response)->json()`, then `?: []`.
 - History row (`saveHistory()`): a clone of `config->historyModel` filled with `request_path`, `request_body`, `response_body`, `response_status` (reshaped by `additional['history_data_callback']`), plus `company_id = $this->company?->id` and `additional` (from `setAdditionalData()`), saved with `safelySave()`.
   - Store uses `Modules\History\Models\StoreHttpLog` (connection `history`, table `history_store`, observers CreatorId, CompanyId, IP, `StoreHttpLogObserver`). It is written outside the caller's `main` transaction.
-  - Read-only at `admin/history/store-http-log` (index, show; `UserSuperadminMiddleware`); search window max 1 day (`Modules\History\Helpers\SearchHelper::createdAtInterval()`); rows older than 1 month are removed by `app:process_db_daily`.
+  - Read-only at `admin/history/store-http-log` (index, show; `UserSuperadminMiddleware`); search window max 1 day (`Modules\History\Helpers\SearchHelper::createdAtInterval()`); lists only `StoreHttpLogSearch::REQUEST_PATHS` (`*` paths matched by `ilike` there and normalized by `StoreHttpLogResource`, which maps each to `request_path_type`); rows older than 1 month are removed by `app:process_db_daily`.
 
 ## Entity services
 - Name them `Store<Entity>Service extends StoreBaseService`, one public method per remote action returning `array`: `list()`, `create(array $data)`, `update(int $id, array $data)`, `delete(int $id)`, each `return $this->sendRequest(options: new IntegrationRequestOptionsDTO(...), data: $data);`.
@@ -52,7 +52,7 @@ Canonical: `integrations/Store/Services/StoreBaseService.php`, `integrations/Sto
 - Model casts `App\Casts\ExternalStorage\{AsFile, AsFiles, AsImage, AsImages}`:
   - File casts return `config('integrations.storage.url') . "/$path"`.
   - Image casts: `AsImage::class . ':<action>_<sizes>'` (`':scaleDown_100|500'`). They need a `<field>_thumbs` json column (default `'[]'`) and a `'<field>_thumbs' => 'array'` cast; `set()` resets thumbs to `'[]'`.
-  - Thumbs are fetched lazily from `/api/get/images` (`asForm`) and stored with `updateQuietly()` (`modules/Product/Models/Brand.php`, `Product.php`); `App\Base\Model::attributesToArray()` adds them to the output. Exclude `<field>_thumbs` from `audit_record_action` (`Product::observerParams()`).
+  - Thumbs are fetched lazily from `/api/get/images` (`asForm`) and stored with `updateQuietly()` (`modules/Product/Models/Brand.php`, `Product.php`); `App\Base\Model::attributesToArray()` re-reads them for the output. Exclude `<field>_thumbs` from `audit_record_action` (`Product::observerParams()`).
 
 ## Emulators (http/Emulator/<Name>)
 - `routes/api.php` loads `glob('http/Emulator/*/routes.php')` under prefix `emulator` only when not in production, inside the common `api` group, without auth.
@@ -104,7 +104,7 @@ class Store<Entity>Service extends StoreBaseService
 ```
 
 ## Don't
-- Don't call `Http::` in entity services, observers or controllers; go through `sendRequest()`. Raw `Http::` appears only in `IntegrationService::executeWithRelogin()`, a base `login()`, the ExternalStorage image casts, `FormRequest::saveFiles()` and `TelegramHelper`.
+- Don't call `Http::` in entity services, observers or controllers; go through `sendRequest()`. Raw `Http::` appears only in `IntegrationService::executeWithRelogin()`, a base `login()`, the ExternalStorage image casts, `FormRequest::saveFiles()`, `TelegramHelper` and the disabled `Examples\TestFileUploadSecurityCommand`.
 - Don't hardcode URLs, credentials or tokens; use `config('integrations.*')`, `Credential` and `Token`.
 - Don't write history rows by hand or decrease integration daily limits in the service.
 - Don't add a remote path without a matching emulator route and test, and don't put emulator code outside `http/Emulator`.

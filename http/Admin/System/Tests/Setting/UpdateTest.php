@@ -14,7 +14,7 @@ class UpdateTest extends _TestCase
                 'admin_email' => 'info@local.host',
                 'favicon' => FormHelper::files(),
                 'logo' => FormHelper::files(),
-                'project_name' => 'Larbox 2',
+                'project_name' => 'Larbox',
             ],
         );
     }

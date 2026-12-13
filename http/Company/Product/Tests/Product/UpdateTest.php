@@ -33,6 +33,31 @@ class UpdateTest extends _TestCase
         );
     }
 
+    public function test_error___too_many_images(): void
+    {
+        $this->sendRequest(
+            method: 'PUT',
+            path: '1',
+            body: [
+                'category_id' => 4,
+                'brand_id' => 2,
+                'name' => 'Product 1',
+                'description' => FormHelper::localized('Description 1'),
+                'barcode' => '0000000000001',
+                ...FormHelper::deletableFiles(
+                    field: 'image_list',
+                    files: FormHelper::files(count: 4),
+                    oldKeys: [0, 1],
+                ),
+
+                'options' => [1, 2],
+
+                ...FormHelper::seoMeta(),
+            ],
+            assertStatus: 422,
+        );
+    }
+
     public function test_variation(): void
     {
         $this->sendRequest(
