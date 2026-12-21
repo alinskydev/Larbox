@@ -29,7 +29,7 @@ Examples: `modules/Product/Telegram/Templates/ProductMailingTelegramTemplate.php
   - Constructor takes ids only (`int $companyId`), sets `$this->queue = 'telegram'`; `retryUntil()` returns `now()->addDay()`.
   - Data is loaded in private methods (`company()`, `products()` via `getQueryWithRelations()`).
   - `handle()` calls the template inside try/catch; the catch does `release(60 * 10)` + `Log::error()`.
-  - A command dispatches one job per company with chats (`jsonb_array_length(company_credential.telegram_chats) > 0`): `app/Console/Commands/Examples/SendCompanyProductsByTelegramCommand.php` (currently disabled by an early `return`).
+  - A command dispatches one job per company with chats (`jsonb_array_length(company_credential.telegram_chats) > 0`): `app/Console/Commands/Examples/SendCompanyProductsByTelegramCommand.php`.
 
 ## Transport rules (integrations/Telegram)
 - Public API, all `void` (except `devChats()`), never calling HTTP synchronously:

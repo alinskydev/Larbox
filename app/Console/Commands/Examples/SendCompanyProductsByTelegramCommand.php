@@ -14,9 +14,6 @@ class SendCompanyProductsByTelegramCommand extends Command
 
     public function handle(): void
     {
-        $this->error('This command is disabled and cannot be executed.');
-        return;
-
         Company::query()
             ->leftJoin('company_credential', 'company_credential.company_id', '=', 'company.id')
             ->select(['company.id'])
