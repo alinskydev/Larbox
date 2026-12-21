@@ -48,6 +48,7 @@ class SendCompanyProductsByTelegramJob extends Job
                 'company:id,name',
                 'category:id,name',
                 'brand:id,name',
+                'price:id,product_id,price',
             ])
             ->where('company_id', $this->companyId)
             ->whereBetween('created_at', [

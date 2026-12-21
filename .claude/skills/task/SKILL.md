@@ -1,6 +1,7 @@
 ---
 name: task
-description: Runs a Larbox task through the agents planner → coder → tester → reviewer + security, looping back to coder on failures. Use when the owner gives a task that changes code in app/, http/, integrations/ or modules/, or types /task. Not for questions, commits, or edits of docs and skills.
+description: Runs a Larbox task through the agents planner → coder → tester → reviewer + security, looping back to coder on failures. Runs only when the owner types /task.
+disable-model-invocation: true
 ---
 
 # Task
