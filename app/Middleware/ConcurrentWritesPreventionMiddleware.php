@@ -25,7 +25,7 @@ class ConcurrentWritesPreventionMiddleware
             $path = $request->path();
             $cacheKey = "http_write_lock:$id:$path";
 
-            $lock = Cache::lock($cacheKey, 60);
+            $lock = Cache::lock($cacheKey, 120);
 
             if ($lock->get()) {
                 try {
